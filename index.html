@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>高醫解剖學期末考｜36-12-52 考訊配比精準衝刺系統 V4</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    body {
+      font-family: 'Inter', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    button, select, input, a { touch-action: manipulation; }
+    .cloak-on .cloak {
+      background-color: #94a3b8;
+      color: transparent !important;
+      border-radius: 5px;
+      padding: 0 5px;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.2s ease;
+    }
+    .dark .cloak-on .cloak { background-color: #334155; }
+    .cloak-on .cloak.revealed {
+      background-color: #fef08a;
+      color: #0f172a !important;
+    }
+    .dark .cloak-on .cloak.revealed {
+      background-color: #854d0e;
+      color: #fef9c3 !important;
+    }
+    @keyframes stepPop {
+      0% { opacity: 0; transform: translateY(6px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .step-pop { animation: stepPop 0.28s ease-out forwards; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#090f1d] dark:text-slate-100 transition-colors duration-200 pb-24 lg:pb-10 min-h-screen">
+
+  <!-- 頂部固定導覽列 -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-[#090f1d]/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-6xl mx-auto px-3 sm:px-4 h-16 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0 cursor-pointer" onclick="switchView('dashboard')">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 via-sky-500 to-indigo-600 flex items-center justify-center text-white font-black text-xs shadow-md shrink-0">
+          V4
+        </div>
+        <div class="truncate">
+          <div class="flex items-center gap-1.5">
+            <h1 class="font-black text-sm sm:text-base leading-tight truncate text-slate-900 dark:text-white">高醫解剖 36-12-52 衝刺</h1>
+            <span class="hidden sm:inline-block px-1.5 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-[10px] font-black">頸部優先版</span>
+          </div>
+          <div class="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
+            <span id="sync-dot" class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
+            <span id="sync-status-text" class="truncate">本機即時存檔中</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 桌機版 5 大主分頁 -->
+      <nav class="hidden lg:flex items-center gap-1 bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl border border-slate-200/70 dark:border-slate-700/70">
+        <button type="button" onclick="switchView('dashboard')" data-nav="dashboard" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">🏠 36-12-52總控台</button>
+        <button type="button" onclick="switchView('guides')" data-nav="guides" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">🗺️ 考訊攻略本</button>
+        <button type="button" onclick="switchView('bank')" data-nav="bank" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">📋 題庫總覽</button>
+        <button type="button" onclick="switchView('mnemonics')" data-nav="mnemonics" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">🧠 口訣閃卡</button>
+        <button type="button" onclick="switchView('matching')" data-nav="matching" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">🔀 Ch14配合題</button>
+      </nav>
+
+      <!-- 右側工具列 -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" onclick="openBackupModal()" class="px-2.5 sm:px-3 py-2 rounded-xl bg-sky-50 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800/80 text-xs font-extrabold hover:brightness-95 transition flex items-center gap-1">
+          <span>💾</span><span class="hidden sm:inline">進度與備份</span>
+        </button>
+        <button type="button" onclick="toggleTheme()" id="theme-btn" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition text-sm leading-none" title="深淺色切換">
+          ☀️
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-3 sm:px-4 pt-4">
+
+    <!-- ==================== VIEW 1: 36-12-52 衝刺作戰總控台 ==================== -->
+    <section id="view-dashboard" class="view-panel space-y-5">
+      <!-- 三大戰區進度總覽 -->
+      <div class="bg-white dark:bg-slate-900/90 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-[11px] font-black">今年期末考 50 題 × 2%</span>
+              <span class="text-xs text-slate-500 dark:text-slate-400">連對 2 次自動晉升 🏆 已熟悉</span>
+            </div>
+            <h2 class="text-lg sm:text-xl font-black mt-1 text-slate-900 dark:text-white">36-12-52 考訊配比・作戰總控台</h2>
+          </div>
+          <div class="flex items-center gap-4 text-xs sm:text-sm bg-slate-50 dark:bg-slate-800/70 px-3.5 py-2 rounded-xl border border-slate-200/70 dark:border-slate-700/70">
+            <div>平均正確率：<b id="dash-acc" class="text-sky-600 dark:text-sky-400 text-base">0%</b></div>
+            <div class="w-px h-4 bg-slate-300 dark:bg-slate-700"></div>
+            <div>已完成回合：<b id="dash-rounds" class="text-emerald-600 dark:text-emerald-400 text-base">0</b></div>
+          </div>
+        </div>
+
+        <!-- 三戰區獨立熟練度卡片 -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <!-- 🥇 頸部 36% -->
+          <div class="p-4 rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-50 dark:from-emerald-950/50 dark:to-teal-950/30 border-2 border-emerald-400/70 dark:border-emerald-700/80 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-black text-sm text-emerald-900 dark:text-emerald-200">🥇 第一戰區：頸部 Neck</span>
+              <span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[11px] font-black">36%｜18題</span>
+            </div>
+            <div class="text-[11px] text-emerald-800/80 dark:text-emerald-300/80">林含貞老師・考點重複率最高，優先拿滿！</div>
+            <div class="space-y-1">
+              <div class="flex justify-between text-[11px] font-bold">
+                <span>18 考訊攻略進度</span>
+                <span id="z-neck-guide">0 / 18</span>
+              </div>
+              <div class="w-full h-2 bg-emerald-200/70 dark:bg-emerald-950 rounded-full overflow-hidden">
+                <div id="z-neck-guide-bar" class="h-full bg-emerald-500 transition-all" style="width:0%"></div>
+              </div>
+              <div class="flex justify-between text-[11px] font-bold pt-1">
+                <span>題庫連對 2 次熟練率</span>
+                <span id="z-neck-mast">0% (0/38)</span>
+              </div>
+              <div class="w-full h-2 bg-emerald-200/70 dark:bg-emerald-950 rounded-full overflow-hidden">
+                <div id="z-neck-mast-bar" class="h-full bg-teal-500 transition-all" style="width:0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 🥈 腦神經 12% -->
+          <div class="p-4 rounded-2xl bg-sky-50/80 dark:bg-sky-950/35 border border-sky-300 dark:border-sky-800 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-black text-sm text-sky-900 dark:text-sky-200">🥈 第二戰區：腦神經 CN</span>
+              <span class="px-2 py-0.5 rounded-full bg-sky-600 text-white text-[11px] font-black">12%｜6題</span>
+            </div>
+            <div class="text-[11px] text-sky-800/80 dark:text-sky-300/80">張鴻議老師・6 大考點全公開，速收！</div>
+            <div class="space-y-1">
+              <div class="flex justify-between text-[11px] font-bold">
+                <span>6 考訊攻略進度</span>
+                <span id="z-cn-guide">0 / 6</span>
+              </div>
+              <div class="w-full h-2 bg-sky-200/70 dark:bg-sky-950 rounded-full overflow-hidden">
+                <div id="z-cn-guide-bar" class="h-full bg-sky-500 transition-all" style="width:0%"></div>
+              </div>
+              <div class="flex justify-between text-[11px] font-bold pt-1">
+                <span>題庫連對 2 次熟練率</span>
+                <span id="z-cn-mast">0% (0/16)</span>
+              </div>
+              <div class="w-full h-2 bg-sky-200/70 dark:bg-sky-950 rounded-full overflow-hidden">
+                <div id="z-cn-mast-bar" class="h-full bg-blue-500 transition-all" style="width:0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 🥉 頭部 52% -->
+          <div class="p-4 rounded-2xl bg-indigo-50/80 dark:bg-indigo-950/35 border border-indigo-300 dark:border-indigo-800 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-black text-sm text-indigo-900 dark:text-indigo-200">🥉 第三戰區：頭部 Head</span>
+              <span class="px-2 py-0.5 rounded-full bg-indigo-600 text-white text-[11px] font-black">52%｜26題</span>
+            </div>
+            <div class="text-[11px] text-indigo-800/80 dark:text-indigo-300/80">謝侑霖老師・區域空間與臨床應用大宗</div>
+            <div class="space-y-1 pt-2">
+              <div class="flex justify-between text-[11px] font-bold">
+                <span>區域題庫連對 2 次熟練率</span>
+                <span id="z-head-mast">0% (0/58)</span>
+              </div>
+              <div class="w-full h-2.5 bg-indigo-200/70 dark:bg-indigo-950 rounded-full overflow-hidden">
+                <div id="z-head-mast-bar" class="h-full bg-indigo-500 transition-all" style="width:0%"></div>
+              </div>
+              <div class="text-[11px] text-indigo-700/80 dark:text-indigo-300/80 pt-1">涵蓋眼眶、翼腭窩、腮腺、口腔、鼻竇、耳、腦膜與腦血管</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 整體 4 級熟練題數儀表板 -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80">
+            <div class="text-[11px] font-bold text-slate-500 dark:text-slate-400">🆕 未做過新題</div>
+            <div id="stat-unseen" class="text-2xl font-black text-sky-600 dark:text-sky-400 mt-0.5">112</div>
+          </div>
+          <div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-900/70">
+            <div class="text-[11px] font-bold text-amber-700 dark:text-amber-300">⚡ 差 1 次變熟悉</div>
+            <div id="stat-almost" class="text-2xl font-black text-amber-600 dark:text-amber-400 mt-0.5">0</div>
+          </div>
+          <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-900/70">
+            <div class="text-[11px] font-bold text-emerald-700 dark:text-emerald-300">🏆 已熟悉 (連對≥2)</div>
+            <div id="stat-mastered" class="text-2xl font-black text-emerald-600 dark:text-emerald-400 mt-0.5">0</div>
+          </div>
+          <div class="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200/80 dark:border-rose-900/70">
+            <div class="text-[11px] font-bold text-rose-700 dark:text-rose-300">❌ 錯題本 / 🚨 頑固</div>
+            <div class="mt-0.5 flex items-baseline gap-1.5">
+              <span id="stat-mistakes" class="text-2xl font-black text-rose-600 dark:text-rose-400">0</span>
+              <span class="text-xs font-bold text-orange-600 dark:text-orange-400">(🚨 <span id="stat-stubborn">0</span>)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 一鍵開刷按鈕群（頸部 36% 放第一順位最顯眼） -->
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-black text-base text-slate-900 dark:text-white">🚀 一鍵啟動鎖定刷題（依 36 → 12 → 52 優先順序）</h3>
+          <div class="flex items-center gap-3 text-xs">
+            <label class="inline-flex items-center gap-1.5 cursor-pointer font-bold">
+              <input id="opt-shuffle" type="checkbox" checked onchange="saveSettings()" class="w-4 h-4 rounded accent-emerald-500" />
+              <span>🔀 隨機打亂選項</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer font-bold">
+              <input id="opt-stay" type="checkbox" checked onchange="saveSettings()" class="w-4 h-4 rounded accent-emerald-500" />
+              <span>📖 答對保留詳解</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 第一順位大按鈕：頸部 36% -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
+          <div class="lg:col-span-2 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 text-white shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <span class="inline-block px-2 py-0.5 rounded-full bg-white/20 text-[11px] font-black">第一順位推薦｜投資報酬率最高</span>
+              <div class="text-lg sm:text-xl font-black">🥇 先攻頸部 36%（林含貞 18 考訊特訓）</div>
+              <p class="text-xs text-emerald-50">涵蓋林老師 18 大公開考點全部 38 題高頻題，先穩穩把 36 分收進口袋！</p>
+            </div>
+            <div class="flex sm:flex-col gap-2 shrink-0">
+              <button type="button" onclick="startZone('neck')" class="px-4 py-2.5 rounded-xl bg-white text-emerald-700 font-black text-xs sm:text-sm shadow hover:bg-emerald-50 transition">✍️ 立刻刷頸部 38 題</button>
+              <button type="button" onclick="openGuideSub('neck')" class="px-4 py-2 rounded-xl bg-emerald-900/40 hover:bg-emerald-900/60 text-white font-bold text-xs border border-white/25 transition">🗺️ 先讀 18 考訊攻略</button>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-gradient-to-br from-sky-600 to-blue-700 text-white shadow-md flex flex-col justify-between gap-3">
+            <div>
+              <div class="font-black text-base">🥈 速收腦神經 12%</div>
+              <p class="text-xs text-sky-100 mt-0.5">張鴻議 6 考訊（16 題）＋ G vs. S 3 秒推導器</p>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="startZone('cn')" class="py-2 rounded-xl bg-white text-sky-700 font-black text-xs hover:bg-sky-50 transition">✍️ 刷 16 題</button>
+              <button type="button" onclick="openGuideSub('cn')" class="py-2 rounded-xl bg-sky-900/40 text-white font-bold text-xs border border-white/25 hover:bg-sky-900/60 transition">🧠 推導器</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 第三戰區 + 實戰配比模擬考 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border-2 border-indigo-200 dark:border-indigo-900 shadow-sm flex items-center justify-between gap-3">
+            <div>
+              <div class="font-black text-sm sm:text-base text-indigo-700 dark:text-indigo-300">🥉 衝刺頭部 52%（謝侑霖區域題庫）</div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">58 題核心母題，涵蓋 Ch 2–9 全部高頻區域考點</p>
+            </div>
+            <div class="flex flex-col gap-1.5 shrink-0">
+              <button type="button" onclick="startZone('head')" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-black transition">✍️ 開刷 58 題</button>
+              <button type="button" onclick="openGuideSub('head')" class="px-3.5 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-xs font-bold transition">📖 頭部寶典</button>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border-2 border-amber-300/80 dark:border-amber-800/80 shadow-sm flex flex-col justify-between gap-2.5">
+            <div>
+              <div class="font-black text-sm sm:text-base text-amber-700 dark:text-amber-300">🏆 今年實戰配比模擬考（36% 頸＋12% 腦＋52% 頭）</div>
+              <p class="text-xs text-slate-500 dark:text-slate-400">完全比照期末考比例隨機抽題計時，交卷顯示三大戰區得分率！</p>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="startRatioMock(50)" class="py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-black transition">🏆 50 題全真 (18+6+26)</button>
+              <button type="button" onclick="startRatioMock(25)" class="py-2 rounded-xl bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-200 text-xs font-black hover:brightness-95 transition">⏱️ 25 題半套 (9+3+13)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 精準收尾按鈕群 -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+          <button type="button" onclick="startSmartMode('unseen')" class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-sky-400 text-left transition">
+            <div class="flex justify-between items-center"><span class="text-lg">🆕</span><span id="b-unseen" class="text-xs font-black text-sky-600 dark:text-sky-400">112</span></div>
+            <div class="font-extrabold text-xs sm:text-sm mt-1">只刷未做過</div>
+          </button>
+          <button type="button" onclick="startSmartMode('almost')" class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-amber-400 text-left transition">
+            <div class="flex justify-between items-center"><span class="text-lg">⚡</span><span id="b-almost" class="text-xs font-black text-amber-600 dark:text-amber-400">0</span></div>
+            <div class="font-extrabold text-xs sm:text-sm mt-1">專攻差 1 次變熟悉</div>
+          </button>
+          <button type="button" onclick="startSmartMode('stubborn')" class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-rose-400 text-left transition">
+            <div class="flex justify-between items-center"><span class="text-lg">🚨</span><span id="b-stubborn" class="text-xs font-black text-rose-600 dark:text-rose-400">0</span></div>
+            <div class="font-extrabold text-xs sm:text-sm mt-1">頑固錯題急救 (錯≥2)</div>
+          </button>
+          <button type="button" onclick="startSmartMode('smart10')" class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 text-left transition">
+            <div class="flex justify-between items-center"><span class="text-lg">🚀</span><span class="text-xs font-black text-indigo-600 dark:text-indigo-400">10 題</span></div>
+            <div class="font-extrabold text-xs sm:text-sm mt-1">智慧衝刺 10 題</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- 近期測驗歷史 -->
+      <div class="bg-white dark:bg-slate-900/90 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-2.5">
+        <h3 class="font-black text-sm text-slate-900 dark:text-white">🕒 近期測驗紀錄</h3>
+        <div id="dash-history" class="space-y-1.5 text-xs"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: 🗺️ 考訊攻略本 ==================== -->
+    <section id="view-guides" class="view-panel hidden space-y-4">
+      <div class="bg-white dark:bg-slate-900 p-3.5 sm:p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" onclick="setGuideSub('neck')" data-gsub="neck" class="gsub-btn px-3.5 py-2 rounded-xl text-xs font-black transition">🥇 林含貞 頸部 18 考訊</button>
+          <button type="button" onclick="setGuideSub('cn')" data-gsub="cn" class="gsub-btn px-3.5 py-2 rounded-xl text-xs font-black transition">🥈 張鴻議 腦神經 6 考訊＋推導器</button>
+          <button type="button" onclick="setGuideSub('head')" data-gsub="head" class="gsub-btn px-3.5 py-2 rounded-xl text-xs font-black transition">🥉 謝侑霖 頭部 52% 速查</button>
+        </div>
+        <button type="button" id="guide-cloak-btn" onclick="toggleGuideCloak()" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition shrink-0">👁️ 開啟全頁背誦遮罩</button>
+      </div>
+
+      <div id="guide-content" class="space-y-4"></div>
+    </section>
+
+    <!-- ==================== VIEW 3: ✍️ 鎖定刷題引擎 ==================== -->
+    <section id="view-quiz" class="view-panel hidden space-y-4">
+      <div class="bg-white dark:bg-slate-900 p-3.5 sm:p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <button type="button" onclick="exitQuiz()" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold shrink-0">← 總控台</button>
+            <span id="quiz-title" class="font-extrabold text-sm truncate">特訓模式</span>
+            <span id="quiz-clock" class="hidden font-mono text-xs font-bold px-2 py-1 rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300">00:00</span>
+          </div>
+          <button type="button" onclick="toggleJumpGrid()" class="px-3 py-1.5 rounded-xl bg-sky-50 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800 text-xs font-bold">
+            📋 題號跳轉盤 (<span id="quiz-pos">1/10</span>)
+          </button>
+        </div>
+        <div id="jump-box" class="hidden pt-2 border-t border-slate-100 dark:border-slate-800 space-y-2">
+          <div class="flex flex-wrap justify-between text-[11px] text-slate-500">
+            <div class="flex gap-2.5 flex-wrap"><span>⬜未答</span><span class="text-emerald-500 font-bold">🟩本回對</span><span class="text-rose-500 font-bold">🟥本回錯</span><span class="text-orange-500 font-bold">🟧頑固錯題</span></div>
+            <button type="button" onclick="toggleJumpGrid()" class="text-sky-600 font-bold">收合 ▲</button>
+          </div>
+          <div id="jump-grid" class="grid grid-cols-6 sm:grid-cols-10 md:grid-cols-12 gap-1.5 max-h-48 overflow-y-auto p-1"></div>
+        </div>
+      </div>
+
+      <div id="quiz-stage"></div>
+    </section>
+
+    <!-- ==================== VIEW 4: 📋 題庫總覽 (Bank Explorer) ==================== -->
+    <section id="view-bank" class="view-panel hidden space-y-4">
+      <div class="bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3.5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="font-black text-base sm:text-lg text-slate-900 dark:text-white">📋 112 題全題庫總覽與多維度篩選</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">可依三大戰區、今年公開考訊、熟練狀態與關鍵字精準篩選並一鍵開刷！</p>
+          </div>
+          <div class="flex flex-wrap gap-2 shrink-0">
+            <button type="button" onclick="toggleBankExpandAll()" id="btn-bank-expall" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">👁️ 全部展開詳解</button>
+            <button type="button" onclick="launchBankFiltered()" id="btn-bank-launch" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black">🎯 開刷目前篩選 (112)</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5" id="bank-zone-pills"></div>
+
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="bank-kw" type="text" oninput="renderBank()" placeholder="🔍 搜尋題號、英文專有名詞、考訊標籤、口訣..." class="flex-1 px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
+          <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs font-bold cursor-pointer shrink-0">
+            <input id="bank-exam-only" type="checkbox" onchange="renderBank()" class="w-4 h-4 rounded accent-amber-500" />
+            <span>🔥 只看今年考訊鎖定題</span>
+          </label>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5" id="bank-status-pills"></div>
+      </div>
+
+      <div id="bank-list" class="space-y-3"></div>
+    </section>
+
+    <!-- ==================== VIEW 5: 🧠 口訣閃卡館 ==================== -->
+    <section id="view-mnemonics" class="view-panel hidden space-y-4">
+      <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="font-black text-base sm:text-lg text-slate-900 dark:text-white">🧠 短期爆背口訣閃卡館（36 組）</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">支援「📋 列表遮罩」與「🃏 翻牌閃卡」盲測，考前 10 分鐘極速掃描！</p>
+          </div>
+          <div class="flex gap-2 shrink-0">
+            <button type="button" id="mnem-mode-btn" onclick="toggleMnemMode()" class="px-3.5 py-2 rounded-xl bg-sky-600 text-white text-xs font-bold">🃏 切換翻牌閃卡</button>
+            <button type="button" id="mnem-cloak-btn" onclick="toggleMnemCloak()" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">👁️ 關鍵字遮罩：關</button>
+          </div>
+        </div>
+        <div id="mnem-cats" class="flex flex-wrap gap-1.5"></div>
+      </div>
+      <div id="mnem-stage"></div>
+    </section>
+
+    <!-- ==================== VIEW 6: 🔀 Ch14 三合一配合題 ==================== -->
+    <section id="view-matching" class="view-panel hidden space-y-4">
+      <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="font-black text-base sm:text-lg text-slate-900 dark:text-white">🔀 Ch14 腦神經三合一配合題（15 大症狀）</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Part A 孔洞 ＋ Part B 功能成分 ＋ Part C 腦神經，忠實還原原卷打亂羅馬代號陷阱！</p>
+        </div>
+        <div class="flex gap-2 shrink-0">
+          <button type="button" id="trap-btn" onclick="toggleTrapMode()" class="px-3 py-2 rounded-xl text-xs font-extrabold border bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800">😈 羅馬數字陷阱：開</button>
+          <button type="button" onclick="gradeAllMatching()" class="px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">✅ 全部批改</button>
+        </div>
+      </div>
+      <div id="trap-banner" class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200 leading-relaxed">
+        <b>⚠️ 原卷羅馬代號對照：</b><b>I</b>=Accessory(XI)｜<b>VIII</b>=Glossopharyngeal(IX)｜<b>IX</b>=Hypoglossal(XII)｜<b>X</b>=Olfactory(I)｜<b>XI</b>=Vestibulocochlear(VIII)｜<b>XII</b>=Vagus(X)
+      </div>
+      <div id="matching-list" class="space-y-3"></div>
+    </section>
+
+  </main>
+
+  <!-- 手機／平板底部導覽列 -->
+  <nav class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-[#090f1d]/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-1 py-1.5 grid grid-cols-5 gap-0.5 shadow-lg">
+    <button type="button" onclick="switchView('dashboard')" data-nav="dashboard" class="mob-nav flex flex-col items-center py-1 rounded-xl text-[10px] font-bold"><span class="text-base">🏠</span><span>總控台</span></button>
+    <button type="button" onclick="switchView('guides')" data-nav="guides" class="mob-nav flex flex-col items-center py-1 rounded-xl text-[10px] font-bold"><span class="text-base">🗺️</span><span>攻略本</span></button>
+    <button type="button" onclick="switchView('bank')" data-nav="bank" class="mob-nav flex flex-col items-center py-1 rounded-xl text-[10px] font-bold"><span class="text-base">📋</span><span>題庫</span></button>
+    <button type="button" onclick="switchView('mnemonics')" data-nav="mnemonics" class="mob-nav flex flex-col items-center py-1 rounded-xl text-[10px] font-bold"><span class="text-base">🧠</span><span>口訣</span></button>
+    <button type="button" onclick="switchView('matching')" data-nav="matching" class="mob-nav flex flex-col items-center py-1 rounded-xl text-[10px] font-bold"><span class="text-base">🔀</span><span>配合題</span></button>
+  </nav>
+
+  <!-- 自訂 Modal（絕不使用 alert / confirm） -->
+  <div id="app-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-5 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+        <h3 id="modal-title" class="font-black text-base text-slate-900 dark:text-white">進度與備份中心</h3>
+        <button type="button" onclick="closeModal()" class="text-slate-400 hover:text-slate-600 text-2xl leading-none font-bold px-2">×</button>
+      </div>
+      <div id="modal-body" class="text-sm text-slate-600 dark:text-slate-300 space-y-3"></div>
+      <div id="modal-footer" class="flex justify-end gap-2 pt-2 border-t border-slate-100 dark:border-slate-800"></div>
+    </div>
+  </div>
+
+  <!-- Toast 輕提示 -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-emerald-400 text-white dark:text-slate-950 text-xs sm:text-sm font-extrabold shadow-xl opacity-0 pointer-events-none transition-all duration-300 text-center max-w-[92vw]"></div>
+
+  <!-- Firebase 雲端自動同步模組（嚴格防跳題＋防覆蓋） -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    let db = null, auth = null, user = null, cloudReady = false;
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'kmu-anatomy-v4';
+
+    function setSyncUI(txt, dotCls) {
+      const t = document.getElementById('sync-status-text');
+      const d = document.getElementById('sync-dot');
+      if (t) t.textContent = txt;
+      if (d) d.className = `w-2 h-2 rounded-full inline-block ${dotCls}`;
+    }
+
+    async function initCloud() {
+      try {
+        if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+          setSyncUI('本機模式（支援 JSON 備份）', 'bg-sky-400');
+          return;
+        }
+        const cfg = typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
+        const app = initializeApp(cfg);
+        db = getFirestore(app);
+        auth = getAuth(app);
+        setSyncUI('雲端連線中...', 'bg-amber-400 animate-pulse');
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+        user = auth.currentUser;
+        if (!user) return;
+
+        const ref = doc(db, 'artifacts', appId, 'users', user.uid, 'anatomy_v4_progress', 'main');
+        onSnapshot(ref, (snap) => {
+          cloudReady = true;
+          if (snap.exists()) {
+            // 嚴格防跳題：僅背景合併資料，絕不重置 sessionQueue 或 currentIdx
+            window.smartMergeState(snap.data(), false);
+          } else if (window.hasLocalData()) {
+            window.syncToCloud(true);
+          }
+          window.lastSyncTime = new Date().toLocaleTimeString('zh-TW', { hour12: false });
+          setSyncUI(`☁️ 已同步 ${window.lastSyncTime}`, 'bg-emerald-400');
+        }, (err) => {
+          console.error('Firestore snapshot error:', err);
+          setSyncUI('本機模式（雲端離線）', 'bg-amber-400');
+        });
+      } catch (e) {
+        console.warn('Cloud init fallback:', e);
+        setSyncUI('本機模式（支援 JSON 備份）', 'bg-sky-400');
+      }
+    }
+
+    window.syncToCloud = async function(force = false) {
+      if (!db || !user) return false;
+      if (!cloudReady && !force) return false;
+      try {
+        setSyncUI('☁️ 同步中...', 'bg-amber-400 animate-pulse');
+        const ref = doc(db, 'artifacts', appId, 'users', user.uid, 'anatomy_v4_progress', 'main');
+        await setDoc(ref, {
+          progressMap: window.appState.progressMap,
+          matchingMap: window.appState.matchingMap,
+          guideChecks: window.appState.guideChecks,
+          history: window.appState.history,
+          settings: window.appState.settings,
+          updatedAt: Date.now()
+        }, { merge: true });
+        window.lastSyncTime = new Date().toLocaleTimeString('zh-TW', { hour12: false });
+        setSyncUI(`☁️ 已同步 ${window.lastSyncTime}`, 'bg-emerald-400');
+        return true;
+      } catch (e) {
+        console.error('Cloud save error:', e);
+        setSyncUI('⚠️ 雲端離線', 'bg-rose-400');
+        return false;
+      }
+    };
+
+    window.addEventListener('DOMContentLoaded', initCloud);
+  </script>
+
+  <!-- 核心資料與 V4 引擎 -->
+  <script>
+    const LS_KEY = 'kmu_anatomy_v4_361252_state';
+    window.lastSyncTime = '尚未同步';
+
+    window.appState = {
+      progressMap: {}, // { qId: { attempts, correct, wrongCount, consecutiveCorrect, inMistakes, bookmarked, lastSeen } }
+      matchingMap: {}, // { 1..15: { a, b, c, checked, allCorrect } }
+      guideChecks: {}, // { 'neck-1': true, 'cn-1': true }
+      history: [],
+      settings: { theme: 'dark', shuffleOpts: true, stayOnCorrect: true }
+    };
+
+    // 鎖定刷題狀態（防跳題核心）
+    let view = 'dashboard';
+    let guideSub = 'neck';
+    let guideCloak = false;
+    let sessionQueue = [];
+    let currentIdx = 0;
+    let sessionTitle = '';
+    let isMock = false;
+    let mockSec = 0;
+    let mockTimer = null;
+    let hintOpen = false;
+    let sessionDone = false;
+
+    // 總覽 / 推導器 / 口訣 / 配合題狀態
+    let bankZone = 'all';
+    let bankStatus = 'all';
+    let bankExpanded = new Set();
+    let deducerIdx = 0;
+    let mnemCat = 'all';
+    let mnemFlash = false;
+    let mnemCloak = false;
+    let mnemIdx = 0;
+    let mnemFlip = false;
+    let trapMode = true;
+    let pendingImport = null;
+
+    // ==================== 林含貞 頸部 18 考訊攻略資料 ====================
+    const NECK_GUIDES = [
+      { n:1, title:'外頸動脈分支（ECA 8 支）', body:'口訣 <b>1內、2後、3前＋2終末</b>：1內(<span class="cloak">升咽 a.</span>)、2後(<span class="cloak">枕 a.、耳後 a.</span>)、3前(<span class="cloak">上甲狀腺 a.、舌 a.、顏面 a.</span>)＋2終末(<span class="cloak">上頜 a.、顳淺 a.</span>)。<br/><b class="text-rose-500">⚠️ 必考冒牌貨：</b><span class="cloak">下甲狀腺 a.、升頸 a.、深頸 a.</span>（屬鎖骨下動脈）、<span class="cloak">眼動脈</span>（屬 ICA）。' },
+      { n:2, title:'頸部淋巴結分佈（EJV vs. IJV）', body:'<b>淺頸淋巴結</b>沿 <span class="cloak">外頸靜脈 (EJV)</span> 排列；<b>深頸淋巴結</b>沿 <span class="cloak">內頸靜脈 (IJV)</span> 排列，以 <span class="cloak">肩胛舌骨肌 (omohyoid)</span> 中間肌腱分上、下群。<br/><b>特化節：</b><span class="cloak">Jugulodigastric</span> 管扁桃腺；<span class="cloak">Jugulo-omohyoid</span> 管舌頭。' },
+      { n:3, title:'舌骨上下肌神經支配', body:'<b>前2 V3：</b><span class="cloak">二腹肌前腹、mylohyoid</span>｜<b>後2 VII：</b><span class="cloak">二腹肌後腹、stylohyoid</span>（同頸闊肌）。<br/><b>G-T 夾心餅 C1 (搭 XII)：</b><span class="cloak">Geniohyoid &amp; Thyrohyoid</span>！其餘舌骨下肌歸 <span class="cloak">ansa cervicalis</span>。<br/><b class="text-rose-500">⚠️ 陷阱：</b><span class="cloak">Sternothyroid</span> 只到甲狀軟骨，不附著舌骨！' },
+      { n:4, title:'頸部深筋膜特徵（Investing / Carotid / Prevertebral）', body:'<b>包覆筋膜 (Investing)：</b>包 <span class="cloak">SCM、trapezius、腮腺、頷下腺</span>；<b>不包</b> <span class="cloak">platysma、EJV、甲狀腺</span>。<br/><b>頸動脈鞘：</b>含 <span class="cloak">CCA、ICA、IJV、CN X</span>；<b>不含</b> <span class="cloak">ECA 與 ansa cervicalis</span>。<br/><b>椎前筋膜：</b>包 <span class="cloak">頸交感幹</span>；<b>Alar fascia</b> 只延伸到 <span class="cloak">C7</span>。' },
+      { n:5, title:'氣管前筋膜特徵（Sheath vs. Capsule）', body:'包住甲狀腺形成 <span class="cloak">thyroid sheath（假被囊）</span>，並增厚形成 <span class="cloak">二腹肌與 omohyoid 中間肌腱吊帶 (fascial sling)</span>。<br/><b class="text-rose-500">⚠️ 4連考鐵題：</b><span class="cloak">Thyroid capsule（真被囊）</span>是甲狀腺自身緻密結締組織，<b>不是</b>氣管前筋膜！' },
+      { n:6, title:'頸部三角（邊界與唯一不成對）', body:'<b>唯一不成對：</b><span class="cloak">頦下三角 (Submental)</span>＝左右二腹前腹＋舌骨。<br/><b>頷下三角：</b>二腹前後腹＋下頜骨｜<b>頸動脈三角：</b>SCM＋<span class="cloak">二腹後腹＋omohyoid 上腹</span>｜<b>枕三角：</b>SCM＋trapezius＋<span class="cloak">omohyoid 下腹</span>（不碰鎖骨）。<br/><b>名詞陷阱：</b>後頸三角＝<span class="cloak">lateral cervical region</span>（非 posterior cervical region）。' },
+      { n:7, title:'椎前肌群與斜角肌群', body:'以 <span class="cloak">臂神經叢＋鎖骨下動脈</span>（非靜脈）分成前側與外側兩群。<br/><b>位置：</b><span class="cloak">Longus capitis</span> 在 longus colli 的 <span class="cloak">上外側 (superolateral)</span>。<br/><b>附著肋骨口訣 1, 1, 2：</b>前、中斜角肌附 <span class="cloak">第 1 肋</span>；後斜角肌附 <span class="cloak">第 2 肋</span>。' },
+      { n:8, title:'喉反神經（RLN）運動與感覺', body:'<b>運動：</b>支配除 <span class="cloak">環甲肌 (cricothyroid，外喉神經)</span> 之外的所有喉內肌。<br/><b>感覺分界：</b>管 <span class="cloak">聲帶以下</span> 黏膜；<span class="cloak">聲帶以上</span> 歸內喉神經！甲狀腺術後沙啞傷 RLN。' },
+      { n:9, title:'喉部內在肌功能', body:'<b>唯一打開聲門裂 (abduct)：</b><span class="cloak">後環杓肌 (Posterior cricoarytenoid)</span>。<br/><b>拉緊聲帶提音調 (唱高音)：</b><span class="cloak">環甲肌 (Cricothyroid)</span>｜<b>放鬆降音調：</b><span class="cloak">甲杓肌 (Thyroarytenoid)</span>｜<b>關聲門：</b>側環杓肌、杓肌。' },
+      { n:10, title:'咽部肌肉神經支配', body:'咽縮肌與縱肌幾乎全歸 <span class="cloak">CN X 咽神經叢</span>；<b class="text-rose-500">唯一例外：</b><span class="cloak">莖突咽肌 (Stylopharyngeus)</span> 歸 <span class="cloak">CN IX</span>。<br/>（軟腭肌例外：<span class="cloak">張腭帆肌 Tensor veli palatini</span> 歸 <span class="cloak">CN V3</span>）。' },
+      { n:11, title:'前庭韌帶（Vestibular ligament）', body:'由 <span class="cloak">方形膜 (Quadrangular membrane) 下緣</span> 增厚形成！<br/><b>對照必背：</b><span class="cloak">聲帶韌帶 (Vocal ligament)</span> 由 <span class="cloak">彈性圓錐 (Conus elasticus) 上緣</span> 形成；外韌帶如舌骨會厭韌帶不接杓狀軟骨。' },
+      { n:12, title:'頸動脈體、頸動脈竇與總頸分叉', body:'<b>CCA 分叉高度：</b><span class="cloak">甲狀軟骨上緣 (C4)</span>；ICA 在頸部完全無分支。<br/><b>Carotid sinus (竇＝空腔)：</b>ICA 基部膨大，<span class="cloak">壓力受器 (baroreceptor，CN IX)</span>。<br/><b>Carotid body (體＝細胞團)：</b>分叉處小結節，<span class="cloak">化學受器 (chemoreceptor，感 O2/CO2)</span>。' },
+      { n:13, title:'鎖骨下動脈分支（以前斜角肌分 3 段）', body:'右來自頭臂幹、左來自主動脈弓。<br/><b>第 1 段：</b><span class="cloak">椎 a.、內胸 a.、甲狀頸幹</span>（下甲狀腺、升頸、肩胛上、橫頸）。<br/><b>第 2 段：</b><span class="cloak">肋頸幹 (costocervical trunk)</span> → <span class="cloak">深頸 a.、最上肋間 a.</span>｜<b>第 3 段：</b>肩胛背 a.。' },
+      { n:14, title:'鎖骨下三角／頸根部前後順序', body:'<b>由前到後：</b><span class="cloak">鎖骨 → 鎖骨下靜脈 → 前斜角肌 → 鎖骨下動脈 → 臂神經叢 → 中斜角肌 → 後斜角肌</span>。<br/>以前斜角肌當牆壁：<b>靜脈在前、動脈與臂叢在後</b>（題目若問由後往前就倒過來排！）。' },
+      { n:15, title:'上咽縮肌與顱底間隙（咽縮肌四縫）', body:'<b>第 1 縫 (顱底↔上咽縮肌)：</b><span class="cloak">提腭帆肌 (levator)、耳咽管、升腭動脈</span>。<br/><b class="text-rose-500">⚠️ 陷阱：</b><span class="cloak">張腭帆肌 (tensor)</span> 走在外側<b>不穿過</b>！<br/><b>第 2 縫 (上↔中)：</b>莖突咽肌、IX、莖突舌骨韌帶｜<b>第 3 縫 (中↔下)：</b>內喉 n.、上喉 a.｜<b>第 4 縫 (下緣)：</b>喉返 n.、下喉 a.。' },
+      { n:16, title:'非典型頸椎特徵與高度標誌', body:'<b>C1 Atlas：</b><span class="cloak">無椎體、無棘突</span>｜<b>C2 Axis：</b><span class="cloak">有齒突 (dens)</span>｜<b>C7 隆椎：</b>長棘突<span class="cloak">不分叉</span>，<b>有</b>橫突孔但無椎動脈通過。<br/><b>高度：</b>C3 <span class="cloak">舌骨</span>、C4 <span class="cloak">甲狀軟骨上緣</span>、C6 <span class="cloak">環狀軟骨／氣管與食道起點</span>。' },
+      { n:17, title:'喉部軟骨成對與否（3 單＋3 對）', body:'<b>3 單 (不成對)：</b><span class="cloak">甲狀軟骨 (Thyroid)、環狀軟骨 (Cricoid)、會厭軟骨 (Epiglottic)</span>。<br/><b>3 對 (口訣 A-C-C)：</b><span class="cloak">杓狀 (Arytenoid)、小角 (Corniculate)、楔狀 (Cuneiform)</span>。' },
+      { n:18, title:'穿過甲狀舌骨膜的構造', body:'黃金拍檔：<span class="cloak">內喉神經 (internal laryngeal n.) ＋ 上喉動脈與靜脈 (superior laryngeal a. &amp; v.)</span>。<br/>（非外喉神經、非喉返神經，且沒有「內喉動脈」這個名詞！）。' }
+    ];
+
+    // ==================== 張鴻議 腦神經 6 考訊攻略資料 ====================
+    const CN_GUIDES = [
+      { n:1, title:'12 對腦神經總覽與功能分組', body:'<b>純感覺：</b><span class="cloak">I, II, VIII</span>｜<b>純運動：</b><span class="cloak">III, IV, VI, XI, XII</span>｜<b>混合四兄弟：</b><span class="cloak">V, VII, IX, X</span>。<br/><b>副交感 (GVE)：</b><span class="cloak">III, VII, IX, X (1973)</span>｜<b>味覺 (SVA)：</b><span class="cloak">VII, IX, X (沒有 V！)</span>｜<b>動眼球 (GSE)：</b><span class="cloak">III, IV, VI</span>。' },
+      { n:2, title:'三叉神經 CN V（臉部感覺＋咀嚼肌）', body:'<b>出顱口訣 Standing Room Only：</b>V1 <span class="cloak">上眶裂</span>、V2 <span class="cloak">圓孔</span>、V3 <span class="cloak">卵圓孔</span>（破裂孔無神經）。<br/><b>三大重點：</b>① V3 運動是 <span class="cloak">SVE</span>（第一咽弓）非 GSE；② 咀嚼肌本體感覺在 <span class="cloak">中腦核 (Mesencephalic nucleus)</span>；③ V 本身無副交感、無味覺，僅借路給 VII/IX。' },
+      { n:3, title:'顏面神經 CN VII（表情＋淚與口水＋舌前味覺）', body:'<b>出口：</b>內耳道 → 膝狀神經節 → 岩大神經(淚) → 鐙骨肌(防刺耳) → 鼓索(岩鼓裂：舌前 2/3 味覺＋頷下/舌下腺) → 莖乳孔(第二咽弓表情肌)。<br/><b>陷阱：</b>穿過腮腺但<span class="cloak">不支配腮腺分泌</span>！' },
+      { n:4, title:'舌咽神經 CN IX（腮腺＋舌後 1/3＋莖突咽肌）', body:'經 <span class="cloak">頸靜脈孔</span> 出顱。<br/><b>五大功能：</b>① 唯一骨骼肌 <span class="cloak">莖突咽肌 (SVE)</span>；② 腮腺副交感經 <span class="cloak">鼓室神經(中耳) → 岩小神經 → 耳神經節 → V3 耳顳神經</span>；③ 舌後 1/3 一般感覺＋味覺全包；④ 頸動脈竇/體(GVA)；⑤ 作嘔反射傳入端。' },
+      { n:5, title:'四大副交感神經節（C-P-S-O）vs. 感覺節陷阱', body:'<b>真換元四站：</b><span class="cloak">睫狀 (III → 縮瞳/睫狀肌)、翼腭 (VII → 淚/鼻腭腺)、頷下 (VII → 頷下/舌下腺)、耳神經節 (IX → 腮腺)</span>。<br/><b class="text-rose-500">⚠️ 不換元陷阱：</b><span class="cloak">膝狀神經節 (VII感覺)、三叉神經節 (V感覺)</span> 是感覺節，副交感純路過；基底核/上頸/腹腔皆非副交感節！' },
+      { n:6, title:'味覺完整三級中樞路徑（必背！）', body:'<b>第 1 級：</b>VII <span class="cloak">膝狀神經節</span> / IX、X <span class="cloak">下神經節</span> → 傳入延腦 <span class="cloak">孤束核吻側部 (Rostral NTS)</span>。<br/><b>第 2 級：</b>經 <span class="cloak">同側中央被蓋束 (Ipsilateral central tegmental tract)</span> 上行至 <span class="cloak">視丘 VPM</span>（不交叉！）。<br/><b>第 3 級：</b>投射至大腦 <span class="cloak">島葉前部／額葉島蓋 (Anterior insula / Frontal operculum, BA 43)</span>。' }
+    ];
+
+    // ==================== 互動式 G vs. S 3 秒推導器資料 ====================
+    const DEDUCER_CASES = [
+      { label:'👁️ 眼睛畏光（縮瞳失敗）', cn:'CN III（動眼神經）', code:'GVE', s1:'控制瞳孔括約肌收縮 → 傳出運動 (E)', s2:'胸腹部腸胃膀胱也有自律平滑肌 → 全身通用 (G)', s3:'平滑肌不隨意、自動運作 → 臟器 (V)', note:'⚠️ 絕對不是 SVE！所有平滑肌與腺體一律是 GVE。' },
+      { label:'😑 無法閉眼（眼輪匝肌）', cn:'CN VII（顏面神經）', code:'SVE', s1:'收縮眼輪匝肌閉眼 → 傳出運動 (E)', s2:'臉部表情肌來自頭頸獨有第二咽弓（鰓）→ 頭頸限定 (S)', s3:'咽弓源自胚胎消化道咽壁 → 臟器 (V)', note:'💡 閉眼＝表情肌(VII SVE)；睜眼(眼瞼下垂)＝提上眼瞼肌(III GSE)！' },
+      { label:'🍬 吃糖果沒甜味（味覺）', cn:'CN VII / IX / X', code:'SVA', s1:'接收甜味訊號回腦 → 傳入感覺 (A)', s2:'手腳軀幹沒有味蕾 → 頭頸限定 (S)', s3:'跟吃東西消化道有關 → 臟器 (V)', note:'💡 舌前 2/3(VII)、舌後 1/3(IX)、會厭(X)；絕對沒有 V！' },
+      { label:'🌶️ 吃麻辣鍋舌頭不覺辣', cn:'CN V3（舌神經）', code:'GSA', s1:'感受辣(痛與熱)回腦 → 傳入感覺 (A)', s2:'手沾到辣椒也會痛熱 → 全身通用 (G)', s3:'體表皮膚與口腔黏膜 → 體 (S)', note:'⚠️ 「辣」是痛溫覺(GSA)，不是味覺(SVA)！' },
+      { label:'🍖 咬不動牛排（咀嚼肌）', cn:'CN V3（下頜神經）', code:'SVE', s1:'拉動下頜骨咬合 → 傳出運動 (E)', s2:'咀嚼肌來自頭頸獨有第一咽弓 → 頭頸限定 (S)', s3:'咽弓屬消化道壁來源 → 臟器 (V)', note:'💡 記法：拉下巴骨頭＝咀嚼肌(V3)；拉臉皮＝表情肌(VII)！' },
+      { label:'👀 眼球不能往外轉（複視）', cn:'CN VI（外展神經）', code:'GSE', s1:'拉動外直肌轉眼球 → 傳出運動 (E)', s2:'來自胚胎全身通用體節 (Somite) → 全身通用 (G)', s3:'隨意控制的體節骨骼肌 → 體 (S)', note:'💡 頭頸部只有兩組 GSE：動眼球(III, IV, VI) ＋ 動舌頭(XII)！' },
+      { label:'👅 伸舌偏向患側', cn:'CN XII（舌下神經）', code:'GSE', s1:'推動頦舌肌伸舌 → 傳出運動 (E)', s2:'舌肌源自枕部體節 (Somite) → 全身通用 (G)', s3:'隨意體節骨骼肌 → 體 (S)', note:'💡 口訣「壞哪邊、舔哪邊」；唯一例外腭舌肌歸 X！' },
+      { label:'💓 頸動脈竇量血壓', cn:'CN IX（舌咽神經）', code:'GVA', s1:'回傳血壓牽張訊號 → 傳入感覺 (A)', s2:'胸腹主動脈弓與內臟也有 → 全身通用 (G)', s3:'血管內臟壁感受器 → 臟器 (V)', note:'💡 GVA 只有 IX 與 X 兩對！' },
+      { label:'😢 流不出眼淚（乾眼）', cn:'CN VII（岩大神經）', code:'GVE', s1:'刺激淚腺分泌 → 傳出運動 (E)', s2:'全身汗腺消化腺皆有自律神經 → 全身通用 (G)', s3:'腺體為自動運作 → 臟器 (V)', note:'💡 路線：VII → 岩大神經 → 翼腭神經節 → V2顴/V1淚腺 → 淚腺。' },
+      { label:'🗣️ 聲音沙啞（喉內肌）', cn:'CN X（喉返神經）', code:'SVE', s1:'拉動聲帶喉內肌發聲 → 傳出運動 (E)', s2:'喉肌來自第四/六咽弓 → 頭頸限定 (S)', s3:'咽弓屬消化呼吸道壁 → 臟器 (V)', note:'⚠️ 喉肌壞掉叫沙啞(hoarseness)，不是大腦的失語症(aphasia)！' }
+    ];
+
+    // ==================== 謝侑霖 頭部 52% 高頻速查 ====================
+    const HEAD_SHEETS = [
+      { title:'👁️ 眼眶與眼外肌（Ch 4 高頻王）', html:`<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm">
+        <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70"><b>眼眶七骨：</b><span class="cloak">額、蝶、篩、淚、上頜、顴、腭</span>（無下頜骨/顳骨）</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70"><b>總腱環外：</b><span class="cloak">LFT (淚、額、滑車IV) ＋ 上眼靜脈</span></div>
+        <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70"><b>三角度：</b>外側壁 <span class="cloak">90°</span>、眶軸 <span class="cloak">45°</span>、視軸與內側壁 <span class="cloak">平行(0°)</span></div>
+        <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70"><b>前後軸：</b>內旋=<span class="cloak">SR+SO</span>；外旋=<span class="cloak">IR+IO</span>｜神經 <span class="cloak">LR6 SO4</span></div>
+        <div class="p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 sm:col-span-2"><b>眼動脈陷阱：</b>眼動脈走視神經管(ICA)；<span class="cloak">眶下動脈 (Infraorbital a.)</span> 屬上頜動脈(ECA)！</div>
+      </div>` },
+      { title:'📐 翼腭窩與顳下窩 TMJ（Ch 6 每年連考）', html:`<div class="space-y-1.5 text-xs sm:text-sm">
+        <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70"><b>不通翼腭窩 4 常客：</b><span class="cloak">棘孔、卵圓孔、視神經管、前顱窩</span>｜不管：<span class="cloak">瞳孔(III)、腮腺(IX)、喉咽(X)、舌</span></div>
+        <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70"><b>TMJ 必背：</b>關節盤＝<span class="cloak">纖維軟骨</span>｜韌帶：<span class="cloak">Spheno-Lingula、Stylo-Angle</span>｜轉移痛至外耳道＝共用 <span class="cloak">耳顳神經(V3)</span></div>
+        <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70"><b>咀嚼肌：</b>3 閉口＋<span class="cloak">翼外肌前引/張口</span>；後縮靠 <span class="cloak">顳肌後部纖維</span></div>
+      </div>` },
+      { title:'😁 顏面神經損傷定位與腮腺（Ch 2）', html:`<div class="space-y-1.5 text-xs sm:text-sm">
+        <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70"><b>公車 5 站：</b>內耳道(全毀+VIII) → 膝狀(岩大淚) → 鐙骨肌(<span class="cloak">聽覺過敏</span>) → 鼓索(味覺口水) → 莖乳孔(<span class="cloak">Bell palsy 只剩表情</span>)</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70"><b>腮腺三明治由淺到深：</b><span class="cloak">神(VII) → 靜(下頜後靜脈) → 動(ECA)</span>｜腮腺管開在 <span class="cloak">上頜第二大臼齒</span> 對面、伴行 <span class="cloak">頰支</span></div>
+        <div class="p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/40"><b>顳骨岩部骨折：</b>最不可能出現 <span class="cloak">Ataxia (運動/感覺失調)</span>！</div>
+      </div>` },
+      { title:'👅 口腔、吞嚥、牙齒與扁桃腺（Ch 3, 7）', html:`<div class="space-y-1.5 text-xs sm:text-sm">
+        <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70"><b>三大例外：</b>軟腭＝<span class="cloak">張腭帆肌(V3)</span>｜舌肌＝<span class="cloak">腭舌肌(X)</span>｜咽肌＝<span class="cloak">莖突咽肌(IX)</span></div>
+        <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70"><b>吞嚥嗆咳最不可能壞：</b><span class="cloak">頰肌(VII)</span> 或內翼肌｜<b>舌骨舌肌三明治：</b><span class="cloak">神經在外、舌動脈在深面</span></div>
+        <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70"><b>扁桃腺：</b>前柱 palatoglossus、後柱 palatopharyngeus；主動脈＝<span class="cloak">顏面動脈</span>（不含上甲狀腺動脈）</div>
+      </div>` },
+      { title:'👃 鼻腔、副鼻竇與外中內耳（Ch 8, 9）', html:`<div class="space-y-1.5 text-xs sm:text-sm">
+        <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70"><b>鼻道開口：</b>蝶篩(<span class="cloak">蝶竇</span>) → 上(<span class="cloak">後篩</span>) → 中(<span class="cloak">額、前中篩、上頜</span>) → 下(<span class="cloak">鼻淚管</span>)｜五動脈匯合 <span class="cloak">Kiesselbach 區</span>（無下唇/小腭）</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70"><b>耳朵：</b>光錐在 <span class="cloak">前下</span>、切鼓膜選 <span class="cloak">下方</span>｜鐙骨底貼 <span class="cloak">卵圓窗</span>｜<span class="cloak">canal＝骨迷路、duct/utricle/saccule＝膜迷路</span>｜壺腹嵴＝旋轉、斑＝線性</div>
+      </div>` },
+      { title:'🧠 頭皮 SCALP、腦膜、靜脈竇與腦血管（Ch 5）', html:`<div class="space-y-1.5 text-xs sm:text-sm">
+        <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70"><b>SCALP：</b>前三層 S+C+A＝<span class="cloak">Scalp proper</span>；第2層C血管易大出血；第4層L危險層；後半頭皮歸 <span class="cloak">C2-C3</span></div>
+        <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70"><b>靜脈竇：</b>橫竇在 <span class="cloak">小腦天幕</span>；海綿竇中央＝<span class="cloak">ICA＋VI</span>，外側壁＝III/IV/V1/V2；上唇經眼靜脈、上後牙經 <span class="cloak">翼靜脈叢</span> 感染海綿竇</div>
+        <div class="p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/40"><b>硬膜外血腫：</b>翼點骨折＋清醒期＝<span class="cloak">中腦膜動脈 (ECA)</span>｜<b>Circle of Willis：</b>不含 MCA 與 SCA！</div>
+      </div>` }
+    ];
+
+    // ==================== 112 題核心題庫 ====================
+    // [id, zone('neck'|'cn'|'head'), ch, code, examTag, examNum, q, opts[4], ans, hint, mnemonic, intuition, correct, wrong, trap]
+    const RAW_QS = [
+      // ================== 🥇 第一戰區：林含貞 頸部 36%（38 題：完整覆蓋 #1–#18） ==================
+      ['n01','neck',12,'M108C-36','🔥 林考訊 #1',1,'下列何者「不為」外頸動脈（external carotid artery）的分支？',['下甲狀腺動脈（Inferior thyroid a.）','舌動脈（Lingual a.）','顏面動脈（Facial a.）','後耳動脈（Posterior auricular a.）'],0,'上甲狀腺是 ECA 最下面第一支，那「下」甲狀腺從哪條大動脈來？','冒牌 ECA 四常客：下甲狀腺、升頸、深頸(皆鎖骨下)＋眼動脈(ICA)！','ECA 8 分支口訣 1內2後3前+2終末；下甲狀腺動脈源自鎖骨下動脈第一段的甲狀頸幹。','A正確：不屬外頸動脈分支。','B、C、D皆為 ECA 標準分支。','8連考！看到下甲狀腺動脈立刻秒殺。'],
+      ['n02','neck',12,'M109C-1','🔥 林考訊 #1',1,'下列何者「不為」外頸動脈（external carotid artery）的分支？',['上甲狀腺動脈（Superior thyroid a.）','升咽動脈（Ascending pharyngeal a.）','深頸動脈（Deep cervical a.）','枕動脈（Occipital a.）'],2,'升咽(ECA) vs. 深頸(肋頸幹)分清楚！','深頸動脈＝鎖骨下第2段「肋頸幹(costocervical trunk)」！','ECA 往內側分出升咽動脈，往後分出枕動脈與耳後動脈；深頸動脈在鎖骨下第二段。','C正確：深頸動脈不屬 ECA。','A、B、D皆屬 ECA 分支。','另記：升頸動脈(ascending cervical)也不是 ECA，別跟升咽搞混！'],
+      ['n03','neck',12,'BM112-16','🔥 林考訊 #1',1,'下列哪一條動脈從外頸動脈（external carotid artery）分支出來的位置在最下方？',['舌動脈（Lingual a.）','顏面動脈（Facial a.）','枕動脈（Occipital a.）','上甲狀腺動脈（Superior thyroid a.）'],3,'口訣 Some Anatomists Like Freaking Out... 的第一個 S 是誰？','ECA 最低第一支＝上甲狀腺動脈 (Superior thyroid a.)！','ECA 從甲狀軟骨上緣分叉後，最先往前下方分出上甲狀腺動脈。','D正確。','A、B、C皆在較上方分出。','上喉動脈則是從上甲狀腺動脈再分出來的！'],
+      ['n04','neck',12,'M109C-2','🔥 林考訊 #2',2,'臨床上用以區分上、下深頸淋巴結（upper/lower deep cervical lymph nodes）的肌肉標誌是？',['甲狀舌骨肌','肩胛舌骨肌（Omohyoid muscle）','胸鎖乳突肌','二腹肌'],1,'哪條雙腹肌的中間肌腱剛好斜跨過內頸靜脈(IJV)？','深頸沿 IJV、淺頸沿 EJV；以「肩胛舌骨肌」分上下深頸！','肩胛舌骨肌中間肌腱斜跨內頸靜脈，成為上下深頸淋巴結的解剖界線。','B正確：肩胛舌骨肌。','A、C、D皆非分界肌肉。','3連考送分題！'],
+      ['n05','neck',12,'林考訊補強 #2','🔥 林考訊 #2',2,'關於頸部淺層與深層淋巴結（superficial & deep cervical lymph nodes）的分佈，下列何者正確？',['淺頸淋巴結沿內頸靜脈（IJV）排列，深頸沿外頸靜脈（EJV）排列','淺頸淋巴結沿外頸靜脈（EJV）排列，深頸沿內頸靜脈（IJV）排列','頸靜脈二腹肌淋巴結（Jugulodigastric node）主要接收舌尖淋巴','頸靜脈肩胛舌骨淋巴結（Jugulo-omohyoid node）主要接收腭扁桃腺淋巴'],1,'淺層血管是 EJV，深層血管是 IJV，淋巴結就跟著血管走！','淺沿 EJV、深沿 IJV；Jugulodigastric 管扁桃腺、Jugulo-omohyoid 管舌！','頸部淋巴結貼著靜脈走：淺頸沿 EJV，深頸沿 IJV。','B完全正確。','A寫反了；C、D把扁桃腺與舌頭對調了。','林老師今年錄音特別強調淺/深頸淋巴結沿著哪條靜脈！'],
+      ['n06','neck',11,'BM109C-25','🔥 林考訊 #3',3,'舌骨（hyoid bone）上「不會」有哪一塊肌肉的附著處？',['肩胛舌骨肌（Omohyoid）','甲狀舌骨肌（Thyrohyoid）','胸骨舌骨肌（Sternohyoid）','胸骨甲狀肌（Sternothyroid）'],3,'看英文字尾秒殺：哪一條名字裡沒有 -hyoid？','沒有 -hyoid 字尾就不接舌骨（Sternothyroid 只到甲狀軟骨）！','胸骨甲狀肌從胸骨接到甲狀軟骨斜線，不到舌骨。','D正確。','A、B、C皆附著於舌骨。','2秒秒殺送分題！'],
+      ['n07','neck',11,'BM112-10','🔥 林考訊 #3',3,'關於舌骨上、下肌群的神經支配，下列何者錯誤？',['二腹肌前腹由 CN V3 支配','二腹肌後腹由 CN VII 支配','甲狀舌骨肌（Thyrohyoid m.）由頸襻（ansa cervicalis）支配','莖突舌骨肌由 CN VII 支配'],2,'G-T 夾心餅兩兄弟（Geniohyoid & Thyrohyoid）是誰支配的？','前2 V3、後2 VII；G-T 兩兄弟(Geniohyoid/Thyrohyoid)＝C1 搭 XII！','甲狀舌骨肌由 C1 纖維直接從舌下神經分出支配，不經過頸襻。','C錯。','A、B、D皆正確。','5連考！看到甲狀舌骨肌配頸襻直接秒選。'],
+      ['n08','neck',11,'BM111-11','🔥 林考訊 #3',3,'關於舌骨上肌群和其支配神經的配對，下列何者錯誤？',['二腹肌前腹：CN V3','莖突舌骨肌：CN VII','下頜舌骨肌（Mylohyoid）：CN V3','頦舌骨肌（Geniohyoid）：CN V3'],3,'Geniohyoid 是 G-T 夾心餅之一，不是 V3！','Geniohyoid 不是 V3，是 C1 搭 XII 便車！','舌骨上肌裡只有二腹前腹與下頜舌骨肌是 V3；頦舌骨肌歸 C1。','D錯。','A、B、C皆正確。','另記：頸闊肌(Platysma)與二腹肌後腹同歸 CN VII。'],
+      ['n09','neck',10,'M108C-33','🔥 林考訊 #4',4,'下列何構造「沒有」被頸部的包覆筋膜（investing fascia）所包覆？',['胸鎖乳突肌（SCM）','斜方肌（Trapezius）','頷下腺（Submandibular gland）','頸闊肌（Platysma）'],3,'包覆筋膜包「兩肌兩腺」，哪條肌肉在最外層淺筋膜裡？','包覆筋膜不包「頸闊肌、EJV、甲狀腺」！','頸闊肌與外頸靜脈(EJV)位於淺筋膜，在包覆筋膜外面。','D正確。','A、B、C(及腮腺)皆被包覆筋膜分層包覆。','6連考！答案固定在頸闊肌、EJV 或甲狀腺。'],
+      ['n10','neck',10,'M109C-4','🔥 林考訊 #4',4,'下列關於頸部深筋膜（deep cervical fascia）的敘述，何者錯誤？',['包覆筋膜包住胸鎖乳突肌和斜方肌','頸動脈鞘包覆外頸動脈（ECA）、內頸靜脈（IJV）與迷走神經','頸部交感神經幹被椎前筋膜（prevertebral fascia）包覆','翼筋膜（Alar fascia）只到 C7，並無延伸至上縱膈'],1,'外頸動脈(ECA)一分出來就跑去臉和脖子前面，它在頸動脈鞘裡嗎？','頸動脈鞘＝CCA＋ICA＋IJV＋X（不含 ECA 與頸襻）；Alar fascia 只到 C7！','頸動脈鞘內是 CCA 與 ICA，不包含 ECA。','B錯。','A、C、D皆為老師設定之正確敘述。','若題目把 C 改成「沒有被椎前筋膜包覆」，則改選 C！'],
+      ['n11','neck',10,'BM109C-30','🔥 林考訊 #5',5,'下列何者「不是」由氣管前筋膜（pretracheal fascia）所形成？',['二腹肌的筋膜吊帶（fascial sling）','肩胛舌骨肌的筋膜吊帶','甲狀腺鞘（thyroid sheath）','甲狀腺被囊（thyroid capsule）'],3,'Sheath(假被囊) vs. Capsule(真被囊)，哪個不是筋膜？','Thyroid sheath＝氣管前筋膜；Thyroid capsule＝甲狀腺自身緻密結締組織！','氣管前筋膜包住甲狀腺形成 sheath，並形成二腹肌與肩胛舌骨肌中間肌腱吊帶。','D正確：真被囊(capsule)不是筋膜。','A、B、C皆由氣管前筋膜形成。','4連考送分題，看到 thyroid capsule 直接秒選！'],
+      ['n12','neck',13,'M108C-31','🔥 林考訊 #5',5,'關於甲狀腺與副甲狀腺的敘述，下列何者錯誤？',['甲狀腺鞘由氣管前筋膜形成','血液由上、下甲狀腺動脈供應','甲狀腺素分泌由頸部交感神經節調控','副甲狀腺多位於甲狀腺真被囊外與鞘之間'],2,'甲狀腺素聽誰的？交感神經在甲狀腺只管血管平滑肌！','甲狀腺素靠腦下垂體 TSH 調控；下甲狀腺靜脈回頭臂靜脈！','交感神經只負責血管收縮(vasomotor)，不調控甲狀腺素分泌。','C錯。','A、B、D皆正確。','5連考！另記甲狀腺位在環狀軟骨到上位氣管環前方。'],
+      ['n13','neck',10,'M112C-16','🔥 林考訊 #6',6,'關於頸部三角的邊界，下列何者錯誤？',['枕三角：SCM後緣、斜方肌前緣、肩胛舌骨肌下腹','鎖骨下三角：SCM後緣、肩胛舌骨肌下腹、鎖骨','肌肉三角：正中線、SCM前緣、肩胛舌骨肌上腹','頦下三角：舌骨、二腹肌前腹和後腹'],3,'頦下三角跨過中線只有 1 個，它碰得到二腹肌後腹嗎？','頦下三角(唯一不成對)＝左右「前腹」＋舌骨；同時有前後腹＝頷下三角！','考題最愛把前腹/後腹、上腹/下腹對調。','D錯：頦下三角只有左右二腹肌前腹。','A、B、C皆正確。','頸動脈三角則是 SCM＋二腹「後」腹＋omohyoid「上」腹！'],
+      ['n14','neck',10,'M109C-6','🔥 林考訊 #6',6,'下列關於頸部三角的邊界，何者錯誤？',['鎖骨下三角：肩胛舌骨肌下腹、鎖骨、SCM','頦下三角：左右二腹肌前腹、舌骨','枕三角：SCM、斜方肌、鎖骨','頸動脈三角：SCM、二腹肌後腹、肩胛舌骨肌上腹'],2,'枕三角在後頸三角上半部，它底邊是鎖骨還是肩胛舌骨肌下腹？','枕三角不碰鎖骨！下緣是 omohyoid 下腹；後頸三角＝lateral cervical region！','鎖骨是鎖骨下三角的底邊，枕三角的底邊是肩胛舌骨肌下腹。','C錯。','A、B、D皆正確。','另記：頸部貫穿傷最常發生在 Zone II（環狀軟骨↔下頜角）。'],
+      ['n15','neck',11,'M108C-32','🔥 林考訊 #7',7,'下列關於椎前肌群與斜角肌（prevertebral muscles）的敘述，何者正確？',['後斜角肌的下方附著處為第一肋','頭長肌（longus capitis）位於頸長肌（longus colli）的外側','臂神經叢位於中斜角肌與後斜角肌之間','中斜角肌的下方附著處為第二肋'],1,'斜角肌附肋口訣 1, 1, 2；頭長在頸長哪一側？','斜角肌 1, 1, 2；頭長在頸長「上外側」；臂叢＋鎖骨下動脈夾前、中斜角肌！','頭長肌位於頸長肌上外側(superolateral)。','B正確。','A錯(第2肋)；C錯(前、中斜角肌之間)；D錯(第1肋)。','6連考！記得是鎖骨下「動脈」(非靜脈)與臂叢一起分前後兩群。'],
+      ['n16','neck',11,'M109C-7','🔥 林考訊 #7',7,'關於椎前肌群（prevertebral muscles）的敘述，下列何者錯誤？',['以臂神經叢和鎖骨下靜脈（subclavian vein）分成前側和外側兩群','頭長肌位於頸長肌的上外側','前斜角肌下方附著處為第一肋','中斜角肌下方附著處為第一肋'],0,'分界是鎖骨下「動脈」還是「靜脈」？靜脈走在前斜角肌前面！','分界是「臂叢＋鎖骨下動脈」！靜脈自己走在最前面。','鎖骨下靜脈走在前斜角肌前方，不在兩群肌肉分界線上。','A錯。','B、C、D皆正確。','看清楚 artery vs. vein 就能秒抓！'],
+      ['n17','neck',13,'M109C-8','🔥 林考訊 #8',8,'喉返神經（recurrent laryngeal nerve）不支配下列何者？',['聲帶（vocal fold）以上之黏膜感覺','聲帶（vocal fold）以下之黏膜感覺','後環杓肌（posterior cricoarytenoid m.）','橫杓肌（transverse arytenoid m.）'],0,'喉部黏膜感覺以聲帶為界，上面是誰、下面是誰？','喉感覺分界：「聲帶以上＝內喉神經、聲帶以下＝喉返神經」！','聲帶以上的喉黏膜感覺由上喉神經的內喉分支(internal laryngeal n.)支配。','A正確：不歸喉返神經。','B、C、D皆由喉返神經支配。','3連考！另記甲狀腺術後聲音沙啞＝傷喉返神經。'],
+      ['n18','neck',13,'M108C-44','🔥 林考訊 #8',8,'甲狀腺切除手術（thyroidectomy）後病人出現聲音沙啞（hoarseness），最可能傷到哪條神經？',['膈神經（Phrenic n.）','舌下神經（Hypoglossal n.）','舌咽神經（Glossopharyngeal n.）','喉返神經（Recurrent laryngeal n.）'],3,'哪條神經沿氣管食道溝上行，緊貼甲狀腺與下甲狀腺動脈？','甲狀腺術後沙啞＝喉返神經(RLN)；KTV高音唱不上去＝外喉神經(環甲肌)！','喉返神經緊貼甲狀腺後方，手術時最容易誤傷導致聲音沙啞。','D正確。','A管橫膈；B管舌肌；C管咽與腮腺。','若魚刺卡梨狀窩造成沙啞，也是傷到黏膜下的喉返(與內喉)神經！'],
+      ['n19','neck',13,'BM109C-27','🔥 林考訊 #9',9,'唯一能打開聲門裂（widening / abducting rima glottidis）的喉內肌是？',['後環杓肌（Posterior cricoarytenoid m.）','側環杓肌（Lateral cricoarytenoid m.）','環甲肌（Cricothyroid m.）','橫杓肌（Transverse arytenoid m.）'],0,'呼吸保命肌：唯一能把聲帶往外拉開的是哪一條？','唯一開聲門＝後環杓肌(Posterior cricoarytenoid)；唱高音＝環甲肌！','後環杓肌是唯一能外展聲帶、打開聲門裂的肌肉。','A正確。','B、D關閉聲門；C拉緊聲帶提音調。','4連考送分王！'],
+      ['n20','neck',13,'M108C-30','🔥 林考訊 #9',9,'關於喉內肌（intrinsic laryngeal muscles）的敘述，何者錯誤？',['環甲肌（Cricothyroid m.）由喉返神經支配','後環杓肌負責打開聲門裂','環甲肌收縮可拉緊聲帶、提高音調','甲杓肌（Thyroarytenoid m.）由喉返神經支配'],0,'喉內肌唯一不是喉返神經支配的叛徒是誰？','喉內肌唯一例外＝環甲肌(Cricothyroid)歸外喉神經！','環甲肌由上喉神經的外喉分支(external laryngeal n.)支配。','A錯。','B、C、D皆正確(甲杓肌放鬆降音調)。','KTV 高音唱不上去＝外喉神經受損！'],
+      ['n21','neck',13,'M108C-40','🔥 林考訊 #10',10,'迷走神經的咽支（pharyngeal branch of vagus n.）不支配下列哪一塊肌肉？',['腭咽肌（Palatopharyngeus）','咽鼓管咽肌（Salpingopharyngeus）','莖突咽肌（Stylopharyngeus）','下咽縮肌（Inferior pharyngeal constrictor）'],2,'咽壁肌肉中唯一由舌咽神經(CN IX)支配的是？','咽壁肌唯一例外＝莖突咽肌(Stylopharyngeus，CN IX)！','莖突咽肌來自第三咽弓，是 CN IX 唯一支配的骨骼肌。','C正確。','A、B、D皆由 CN X 咽神經叢支配。','5連考！軟腭肌唯一例外則是張腭帆肌(V3)。'],
+      ['n22','neck',13,'M111C-1','🔥 林考訊 #10',10,'舌咽神經（CN IX）的運動纖維（SVE）唯一支配下列哪一塊肌肉？',['舌後 1/3 的舌內肌','外耳廓肌','張腭帆肌（Tensor veli palatini）','莖突咽肌（Stylopharyngeus）'],3,'第三咽弓只有這一塊骨骼肌！','CN IX 唯一骨骼肌＝莖突咽肌！','舌後 1/3 運動是 XII(IX只管感覺味覺)；張腭帆肌是 V3。','D正確。','A(XII)、B(VII)、C(V3)皆錯。','必拿分送分題！'],
+      ['n23','neck',13,'林考訊補強 #11','🔥 林考訊 #11',11,'喉部的前庭韌帶（vestibular ligament，假聲帶）是由下列哪一個構造的游離緣增厚形成？',['彈性圓錐（Conus elasticus）的上緣','方形膜（Quadrangular membrane）的下緣','甲狀舌骨膜（Thyrohyoid membrane）的後緣','環氣管韌帶（Cricotracheal ligament）的上緣'],1,'口訣「上膜下緣＝前庭、下錐上緣＝聲帶」！','前庭韌帶＝方形膜(Quadrangular membrane)下緣；聲帶韌帶＝彈性圓錐上緣！','喉部內在纖維彈性膜分上下兩片：上方方形膜的下緣成前庭韌帶，下方彈性圓錐的上緣成聲帶韌帶。','B正確。','A是聲帶韌帶(vocal ligament)；C、D屬外韌帶。','林老師今年明確點名必考前庭韌帶！'],
+      ['n24','neck',13,'BM111-10','🔥 林考訊 #11',11,'下列何者「不屬於」喉部的內在韌帶（intrinsic ligament）？',['舌骨會厭韌帶（Hyoepiglottic ligament）','前庭韌帶（Vestibular ligament）','聲帶韌帶（Vocal ligament）','方形膜（Quadrangular membrane）'],0,'名字裡連到「舌骨(hyoid)」或「氣管(trachea)」的就是外韌帶！','連到喉外(舌骨/氣管)＝外韌帶；在喉裡面(方形膜/前庭/彈性圓錐/聲帶)＝內韌帶！','舌骨會厭韌帶連接舌骨與會厭，屬於外韌帶(且不附著於杓狀軟骨)。','A正確。','B、C、D皆屬喉內在韌帶與膜。','看到 hyo- 或 tracheal 就是外韌帶！'],
+      ['n25','neck',12,'M109C-12','🔥 林考訊 #12',12,'總頸動脈（common carotid artery）分支出內頸與外頸動脈的相對位置在？',['舌骨（hyoid bone）','甲狀軟骨上緣（superior border of thyroid cartilage）','甲狀軟骨下緣','環狀軟骨（cricoid cartilage）'],1,'頸部三大高度：C3 舌骨、C4 甲軟上緣(分叉)、C6 環狀軟骨！','CCA 分叉＝甲狀軟骨上緣 (C4)；ICA 在頸部無分支！','總頸動脈約在 C4、甲狀軟骨上緣處分叉為 ICA 與 ECA。','B正確。','A(C3)、D(C6)皆非分叉處。','2連考！'],
+      ['n26','neck',12,'M111C-14','🔥 林考訊 #12',12,'下列關於頸動脈（carotid artery）的敘述，何者錯誤？',['內頸動脈位於頸動脈鞘內的內側','頸動脈竇為內頸動脈基部的膨大部位','頸動脈體（carotid body）是壓力受器（baroreceptor）','總頸動脈在甲狀軟骨上緣分叉成內、外頸動脈'],2,'分清「竇(空腔)」vs.「體(細胞團)」誰量血壓、誰量化學！','竇(空腔)量壓力(baroreceptor)；體(細胞團)量化學(chemoreceptor, O2/CO2)！','頸動脈體是化學受器，壓力受器是頸動脈竇(由 CN IX 傳入)。','C錯。','A、B、D皆正確。','左 CCA 與左鎖骨下直出主動脈弓，右側兩條源自頭臂動脈幹！'],
+      ['n27','neck',12,'M108C-37','🔥 林考訊 #13',13,'下列何者「不為」鎖骨下動脈（subclavian artery）第一段的分支？',['椎動脈（Vertebral a.）','內胸動脈（Internal thoracic a.）','橫頸動脈（Transverse cervical a.）','深頸動脈（Deep cervical a.）'],3,'鎖骨下以前斜角肌分三段，肋頸幹家族(深頸+最上肋間)在第幾段？','1段＝椎、內胸、甲狀頸幹；2段＝肋頸幹(深頸＋最上肋間)！','深頸動脈源自第二段的肋頸幹(costocervical trunk)。','D正確。','A、B、C(經甲狀頸幹)皆屬第一段。','7連考！非第一段秒選：肋頸幹、深頸、最上肋間！'],
+      ['n28','neck',12,'M109C-13','🔥 林考訊 #13',13,'下列何者「不為」鎖骨下動脈第一段的分支？',['下甲狀腺動脈（Inferior thyroid a.）','內胸動脈（Internal thoracic a.）','椎動脈（Vertebral a.）','最上肋間動脈（Superior intercostal a.）'],3,'最上肋間動脈跟深頸動脈是一對雙胞胎，同屬哪一條幹？','最上肋間＋深頸＝第 2 段「肋頸幹 (Costocervical trunk)」！','最上肋間動脈源自第二段肋頸幹。','D正確。','A(甲狀頸幹)、B、C皆屬第一段。','若選項出現上甲狀腺或上喉動脈，那更不是(屬 ECA)！'],
+      ['n29','neck',11,'M108C-45','🔥 林考訊 #14',14,'請「由後往前」排出頸根部構造：①鎖骨 ②鎖骨下動脈 ③鎖骨下靜脈 ④前斜角肌 ⑤臂神經叢 ⑥中斜角肌',['654321','654231','652431','652341'],2,'以前斜角肌(4)為牆：神經(5)+動脈(2)在後，靜脈(3)+鎖骨(1)在前！','由後往前：中斜(6)→臂叢(5)→動脈(2)→前斜(4)→靜脈(3)→鎖骨(1)！','背熟這條線，看清楚題目問「由前到後」還是「由後到前」即可秒殺。','C正確：652431。','A、B、D順序皆誤。','8連考！林老師今年特別提醒看清「由前到後」還是「由後到前」。'],
+      ['n30','neck',11,'BM113C-14','🔥 林考訊 #14',14,'關於頸部構造相對位置的敘述，下列何者正確？',['在頸動脈鞘中，迷走神經位於最前方','鎖骨下靜脈位於前斜角肌（anterior scalene m.）前方','中斜角肌位於臂神經叢前方','中斜角肌位於鎖骨下動脈前方'],1,'以前斜角肌為界，靜脈在前還是後？頸動脈鞘裡 X 在前還是後？','前斜角肌：靜脈在前、動脈臂叢在後；頸動脈鞘：X 在後方！','鎖骨下靜脈獨自走在前斜角肌前方。','B正確。','A錯(迷走神經在後方)；C、D錯(中斜角肌在臂叢與動脈後方)。','另記：從鎖骨上小窩置放 CVC 是放進「內頸靜脈(IJV)」！'],
+      ['n31','neck',13,'M109C-15','🔥 林考訊 #15',15,'下列何者「不會」從顱底與上咽縮肌（superior pharyngeal constrictor m.）之間的間隙穿過？',['提腭帆肌（Levator veli palatini m.）','張腭帆肌（Tensor veli palatini m.）','耳咽管（Auditory tube）','升腭動脈（Ascending palatine a.）'],1,'第 1 縫口訣「提、耳、升」，誰走在外側繞翼鉤不穿縫？','上咽縮肌與顱底間隙＝提腭帆肌＋耳咽管＋升腭動脈；張腭帆肌不穿過！','張腭帆肌走在咽縮肌外側，從翼鉤繞進軟腭，不穿過任何咽縮肌間隙。','B正確。','A、C、D為第 1 縫三寶。','3連考鐵題！'],
+      ['n32','neck',13,'M108C-38','🔥 林考訊 #15',15,'下列何構造「不會」從上咽縮肌與中咽縮肌之間穿過？',['莖突咽肌（Stylopharyngeus m.）','張腭帆肌（Tensor veli palatini m.）','莖突舌骨韌帶（Stylohyoid ligament）','舌咽神經（Glossopharyngeal n.）'],1,'第 2 縫(上↔中)是「莖突咽＋IX＋莖突舌骨韌帶」！','咽四縫：1提耳升、2莖IX韌、3內喉上喉、4喉返下喉！','張腭帆肌既不走第 1 縫也不走第 2 縫。','B正確。','A、C、D是第 2 縫鐵三角。','若選項把張腭帆肌換成「提腭帆肌」，提腭帆肌是走第 1 縫，也不走第 2 縫！'],
+      ['n33','neck',10,'M109C-16','🔥 林考訊 #16',16,'有關頸部骨頭的敘述，下列何者錯誤？',['舌骨的位置相對高度約在第三頸椎（C3）','第七節頸椎（C7）沒有橫突孔（transverse foramen）','第二節頸椎（C2）具有齒突（dens）','第一節頸椎（C1）沒有椎體（vertebral body）'],1,'C7 橫突孔比較小(無椎動脈通過)，但它是「有」還是「沒有」？','所有頸椎(含C7)都有橫突孔；C1無體無棘突；C2有齒突；C7棘突不分叉！','C7 有橫突孔，只是通常只走椎靜脈、不走椎動脈。','B錯。','A、C、D皆正確。','8連考送分王！'],
+      ['n34','neck',10,'M109C-11','🔥 林考訊 #16',16,'氣管（trachea）及食道（esophagus）最上端起自何脊椎骨高度？',['第一頸椎（C1）','第二頸椎（C2）','第四頸椎（C4）','第六頸椎（C6）'],3,'環狀軟骨下緣＝喉變氣管、咽變食道，對應第幾頸椎？','高度標誌：C3 舌骨、C4 甲軟上緣(CCA分叉)、C6 環軟(氣管食道起點)！','環狀軟骨位在 C6，其下緣即氣管與食道起點。','D正確：C6。','A、B、C皆非。','若考卷選項沒 C6 只有 C7，選最接近的 C7！'],
+      ['n35','neck',13,'M108C-46','🔥 林考訊 #17',17,'下列哪一塊喉軟骨（laryngeal cartilage）「不是」成對的？',['杓狀軟骨（Arytenoid）','楔狀軟骨（Cuneiform）','小角軟骨（Corniculate）','環狀軟骨（Cricoid）'],3,'口訣「3單(甲、環、會厭)＋3對(A-C-C)」！','3單＝甲狀、環狀、會厭；3對＝杓狀(A)、小角(C)、楔狀(C)！','環狀軟骨是完整的一圈戒指，單一不成對。','D正確。','A、B、C皆成對。','4連考！若把環狀換成「會厭(Epiglottis)」也是不成對。'],
+      ['n36','neck',13,'BM113C-17','🔥 林考訊 #17',17,'下列哪一塊喉軟骨為「單一不成對」的軟骨？',['杓狀軟骨（Arytenoid）','楔狀軟骨（Cuneiform）','小角軟骨（Corniculate）','會厭軟骨（Epiglottis）'],3,'A-C-C 全是成對的，剩下就是單一的！','會厭軟骨(Epiglottis)＝3單之一！','會厭軟骨為單一彈性軟骨。','D正確。','A、B、C皆成對。','秒殺送分題！'],
+      ['n37','neck',13,'M109C-18','🔥 林考訊 #18',18,'下列何組構造共同穿過甲狀舌骨膜（thyrohyoid membrane）？',['上喉神經與內喉動脈','下喉神經與上喉動脈','內喉神經（internal laryngeal n.）與上喉動脈（superior laryngeal a.）','下喉神經與下喉動脈'],2,'口訣「內喉神經＋上喉動脈」，而且沒有內喉動脈這個名詞！','穿甲狀舌骨膜＝內喉神經 ＋ 上喉動靜脈！','內喉神經(感覺)與上喉動靜脈一起穿過甲狀舌骨膜(即咽縮肌第 3 縫)。','C正確。','A(無內喉動脈)、B、D皆錯。','2連考！林老師今年特別點名這題。'],
+      ['n38','neck',11,'M108C-29','🔥 林考訊補強',14,'從鎖骨上小窩（lesser supraclavicular fossa）置放中央靜脈導管（CVC），導管放入的血管為？',['鎖骨下靜脈','內頸靜脈（Internal jugular vein）','頭臂靜脈幹','外頸靜脈'],1,'SCM 胸骨頭與鎖骨頭之間的小三角凹陷正下方是誰？','鎖骨上小窩正下方＝內頸靜脈 (IJV)！','從鎖骨上小窩插針可直接進入內頸靜脈下段。','B正確。','A從鎖骨下方進；C在胸廓入口；D在SCM表面。','4連考一字不改送分題！'],
+
+      // ================== 🥈 第二戰區：張鴻議 腦神經 12%（16 題：完整覆蓋 #1–#6） ==================
+      ['c01','cn',1,'M111C-27','🎯 張考訊 #1',1,'有關 12 對顱神經的敘述，下列何者錯誤？',['第 I、II、VIII 為純感覺功能的神經屬性','與副交感神經有關的主要為 III、VII、IX、X 對','與眼球運動有關的肌肉為第 III、IV、VI 對','味覺有關的為第 V、IX、X 對'],3,'三叉神經(V)管不管味覺？','純感覺 128、副交感 37910、動眼球 346、味覺「7, 9, 10 沒有 5」！','味覺由 VII、IX、X 負責；V 只管舌前 2/3 一般痛溫觸覺。','D錯。','A、B、C皆正確。','全書最高頻陷阱！'],
+      ['c02','cn',1,'BM111C-7','🎯 張考訊 #1',1,'下列哪一對顱神經不含副交感神經功能？',['舌下神經（Hypoglossal n.）','迷走神經（Vagus n.）','顏面神經（Facial n.）','動眼神經（Oculomotor n.）'],0,'默念副交感四碼年份 1973！','副交感＝III, VII, IX, X；舌下神經(XII)純 GSE 動舌頭！','舌下神經沒有任何副交感纖維。','A正確。','B、C、D皆帶副交感。','秒殺題！'],
+      ['c03','cn',1,'BM109C-6','🎯 張考訊 #1',1,'如果特殊臟器運動（SVE）功能屬性的腦神經出問題，可能會有下列何種臨床症狀？',['眼睛畏光','乾眼','水平複視','失去吞嚥反射（Gag reflex）'],3,'用 3 秒推導器：哪一個是頭頸限定咽弓肌肉收縮？','SVE＝咬、閉眼/表情、吞嚥、講話；畏光/乾眼(GVE)、複視(GSE)都不是！','吞嚥反射靠咽肌(CN X, SVE)收縮。','D正確。','A(III GVE)、B(VII GVE)、C(VI GSE)皆非 SVE。','四份考卷的 SVE 題，畏光永遠不是 SVE！'],
+      ['c04','cn',1,'BM111C-2','🎯 張考訊 #1',1,'如果特殊臟器運動（SVE）功能屬性的腦神經出問題，可能會有下列何種臨床症狀？',['眼睛畏光','無法閉眼','失語現象（aphasia）','眼瞼下垂（ptosis）'],1,'閉眼(表情肌) vs. 睜眼(提上眼瞼肌) vs. 失語症(大腦)！','無法閉眼＝眼輪匝肌(VII SVE)；眼瞼下垂＝III GSE；失語症＝大腦皮質！','閉眼靠第二咽弓表情肌眼輪匝肌，屬 SVE。','B正確。','A(GVE)、C(大腦語言中樞)、D(III GSE或交感)。','別把失語症當成喉肌壞掉！'],
+      ['c05','cn',1,'M111C-28','🎯 張考訊 #2',2,'有關三叉神經（trigeminal nerve）之敘述，下列何者錯誤？',['含一般體運動傳出神經纖維（GSE）','含本體感覺神經纖維（中腦核）','其分支攜帶副交感神經纖維','其神經核分布於延腦、橋腦與中腦'],0,'咀嚼肌來自第一咽弓，屬 GSE 還是 SVE？','V3 運動＝SVE（非 GSE）；本體感覺在中腦核；副交感是幫 VII/IX 載客！','咀嚼肌源自第一咽弓，故屬特殊臟器運動(SVE)。','A錯。','B對(中腦核管咀嚼肌本體感覺)；C對(搭便車)；D對(三叉核橫跨腦幹三段)。','張老師 CN V 必考三大觀念全在這題！'],
+      ['c06','cn',1,'M108C-5','🎯 張考訊 #2',2,'下列何者孔洞沒有三叉神經（CN V）的分支經過？',['Superior orbital fissure（上眶裂）','Foramen rotundum（圓孔）','Foramen ovale（卵圓孔）','Foramen lacerum（裂孔）'],3,'Standing Room Only 以外的「軟骨空洞陷阱」是誰？','Foramen lacerum(破裂孔)活體被軟骨填塞，無神經垂直穿過！','V1、V2、V3 分別走上眶裂、圓孔、卵圓孔。','D正確。','A、B、C皆有三叉神經主要分支經過。','看到 Foramen lacerum 直接秒選！'],
+      ['c07','cn',1,'M108C-4','🎯 張考訊 #2',2,'穿過下列何者顱底孔洞構造的神經會影響「下眼瞼」皮膚的一般感覺？',['上眶裂（SOF）','圓孔（Foramen rotundum）','卵圓孔（Foramen ovale）','棘孔（Foramen spinosum）'],1,'下眼瞼在眼睛下方、嘴巴上方，屬 V2 眶下神經！','下眼瞼與上唇＝V2 → 蝶骨圓孔 (Foramen rotundum)！','上眼瞼歸 V1(上眶裂)，下眼瞼歸 V2(圓孔)。','B正確。','A(V1)、C(V3)、D(中腦膜動脈)。','別看到「眼」字就選上眶裂！'],
+      ['c08','cn',2,'M111C-26','🎯 張考訊 #3',3,'有關顏面神經（facial nerve）的敘述，下列何者錯誤？',['一般體感覺主要透過莖乳孔傳回膝狀神經節','負責舌頭前 2/3 的味覺','SVE 經由莖乳孔支配第二對咽弓發育來的肌肉','GVE 藉由兩個副交感神經節支配三個腺體，其中包含腮腺'],3,'看到最後三個字：腮腺歸 VII 還是 IX？','VII 兩個副交感節(翼腭+頷下)管淚、頷下、舌下腺，絕不管腮腺！','腮腺由舌咽神經(IX)經耳神經節支配。','D錯。','A、B、C皆正確。','讀題一定要看到最後一個字！'],
+      ['c09','cn',2,'M111C-25','🎯 張考訊 #3',3,'第 VII 對腦神經的副交感功能，藉由鼓索神經（chorda tympani）經過哪個構造離開中耳進入顳下窩？',['莖乳孔','岩鼓裂（petrotympanic fissure）','乳突孔','咽鼓室管'],1,'Chorda tympani 對應哪一條裂縫？','鼓索神經經「岩鼓裂 (petrotympanic fissure)」離開中耳併入舌神經！','鼓索橫越中耳鼓膜內側後，從岩鼓裂鑽出。','B正確。','A是表情肌主幹出口；C走導靜脈；D是耳咽管。','張老師 CN VII 必考出口！'],
+      ['c10','cn',1,'M108C-18','🎯 張考訊 #4',4,'關於腮腺（Parotid gland）的描述，下列何者錯誤？',['與舌下腺及頜下腺一樣都由 CN IX 負責副交感支配','腮腺的節後副交感神經節位於耳神經節（Otic ganglion）','中耳腔室受損時，會導致腮腺減少分泌唾液','CN V3 透過耳顳神經（Auriculotemporal n.）供應腮腺一般體感覺'],0,'三對唾液腺不是同一個老闆！','唾液腺分兩家：「腮 9、頷舌 7」；IX 鼓室神經穿中耳變岩小神經！','頷下腺與舌下腺由 CN VII 支配，只有腮腺由 CN IX 支配。','A錯。','B、C、D皆正確。','中耳受損同時可能影響腮腺分泌(IX)與舌前味覺(VII鼓索)！'],
+      ['c11','cn',1,'M105C-21','🎯 張考訊 #4',4,'頸靜脈孔阻塞（Vernet syndrome）可能導致下列所有症狀，除了何者？',['聲音沙啞','淚腺分泌異常','腮腺分泌異常','吞嚥困難與同側肩膀下垂'],1,'頸靜脈孔走 IX, X, XI，哪個功能是 VII 的？','頸靜脈孔＝9, 10, 11 + IJV；淚腺歸 VII 不走這裡！','淚腺由顏面神經(VII)經岩大神經支配。','B正確。','A(X)、C(IX)、D(IX/X/XI)皆受影響。','秒殺題！'],
+      ['c12','cn',1,'BM109C-17','🎯 張考訊 #5',5,'請問下列哪一個神經節「不屬於」副交感神經節？',['睫狀神經節（Ciliary ganglion）','耳神經節（Otic ganglion）','翼腭神經節（Pterygopalatine ganglion）','基底核（Basal ganglion）'],3,'頭部四大副交感節口訣 C-P-S-O，哪個其實在大腦深處？','四大副交感節＝睫(III)、翼(VII)、頷(VII)、耳(IX)；基底核是大腦灰質！','基底核管動作協調，與自主神經無關。','D正確。','A、B、C皆為頭部副交感神經節。','另防雷：上頸神經節/腹腔神經節(交感)、膝狀神經節(感覺)都不是副交感節！'],
+      ['c13','cn',1,'M111C-24','🎯 張考訊 #5',5,'刺激淚腺（lacrimal gland）分泌的副交感節後神經纖維源自下列何者？',['睫狀神經節','翼腭神經節（pterygopalatine ganglion）','膝狀神經節（geniculate ganglion）','耳神經節'],1,'膝狀神經節是感覺節不換元，淚腺在哪個神經節換棒？','淚腺路線：VII → 岩大神經 → 翼腭神經節(換元) → V2顴/V1淚腺！','淚腺副交感在翼腭神經節換元。','B正確。','A管瞳孔(III)；C是VII感覺神經節(不換元)；D管腮腺(IX)。','膝狀神經節是張老師最愛出的不換元干擾項！'],
+      ['c14','cn',1,'M111C-23','🎯 張考訊 #5',5,'控制睫狀肌（ciliary muscle）的副交感節前神經纖維，通常經由下列何者進入睫狀神經節？',['鼻睫神經（nasociliary n.）','動眼神經上分支','動眼神經下分支（inferior branch of CN III）','外旋神經'],2,'動眼神經進眼眶分上下支，哪一支去下斜肌順便分根進睫狀神經節？','CN III 下支(往 inferior oblique)分出副交感根進睫狀神經節！','動眼神經下分支分出節前副交感根進入睫狀神經節。','C正確。','A給的是感覺根(不換元)；B只管上直與提上眼瞼；D純外展。','記得是「下分支」！'],
+      ['c15','cn',3,'M111C-22','🎯 張考訊 #6',6,'下列有關味覺訊息的神經傳導敘述，何者正確？',['來自舌前 2/3 的味覺經由舌咽神經傳至延腦','來自舌後 1/3 的味覺經由舌下神經傳至延腦','來自咽部與會厭的味覺訊息經由迷走神經傳至延腦','所有味覺訊息傳至延腦後直接投射至大腦皮質，不經視丘'],2,'唯一不經視丘的是嗅覺！味覺必經視丘 VPM！','味覺三級：7/9/10 → 孤束核吻側部(NTS) → 同側中央被蓋束 → 視丘 VPM → 島葉前部！','咽部與會厭味覺由迷走神經(X)傳至延腦孤束核。','C正確。','A(前2/3是VII)；B(XII純運動)；D(味覺必經視丘VPM)。','張老師考訊第 6 題必考味覺完整中樞路徑！'],
+      ['c16','cn',3,'張考訊補強 #6','🎯 張考訊 #6',6,'味覺傳遞的第二級神經元從延腦孤束核吻側部（rostral NTS）發出後，經由何處上行至視丘腹後內側核（VPM）？',['對側內側蹄系（Contralateral medial lemniscus）','同側中央被蓋束（Ipsilateral central tegmental tract）','對側脊髓視丘徑（Contralateral spinothalamic tract）','不經視丘直接投射至杏仁核'],1,'味覺在腦幹上行到視丘是「同側」還是「對側」？','味覺第二級＝同側中央被蓋束 (Ipsilateral central tegmental tract) → VPM → 島葉前部 (BA 43)！','味覺路徑在腦幹內不交叉，走同側中央被蓋束到同側視丘 VPM。','B正確。','A、C皆交叉，屬軀體感覺；D是嗅覺特性。','這題是張鴻議老師講義味覺路徑的最高難度考點，背起來就穩贏！'],
+
+      // ================== 🥉 第三戰區：謝侑霖 頭部 52%（58 題：涵蓋 Ch 2–9 全部高頻題） ==================
+      ['h01','head',2,'M105C-102',null,0,'內耳道（internal acoustic meatus）長腫瘤時，最可能導致下列何種功能喪失？',['僅聽力與平衡喪失','僅臉部表情與淚液喪失','僅舌前 2/3 味覺喪失','聽力平衡、臉部表情、淚液與舌前 2/3 味覺全部喪失'],3,'顏面神經公車在第一站(內耳道)出事，還連帶同洞的 CN VIII！','內耳道腫瘤(聽神經瘤)＝VII 全部功能＋VIII 聽力平衡全毀！','內耳道是 VII 與 VIII 共同入口，此處病灶影響最廣。','D正確。','A、B、C皆不完整。','莖乳孔外(Bell palsy)則只有表情肌麻痺！'],
+      ['h02','head',2,'M108C-17',null,0,'下列何塊肌肉的神經支配與另外三者不同？',['顳肌（Temporalis）','內翼肌（Medial pterygoid）','頰肌（Buccinator）','咬肌（Masseter）'],2,'拉下巴咬東西＝V3，拉臉皮吹口哨＝VII！','頰肌雖幫咀嚼推食物，卻是表情肌(VII)！','頰肌由顏面神經支配，其餘三塊咀嚼肌由 V3 支配。','C正確。','A、B、D皆屬 V3 咀嚼肌。','別被 V3 的感覺支 buccal nerve 騙了！'],
+      ['h03','head',2,'M112C-41',null,0,'請選出「不是」由顏面神經（CN VII）支配的肌肉。',['莖突舌骨肌（Stylohyoid）','頰肌（Buccinator）','二腹肌前腹（Anterior belly of digastric）','枕額肌額腹'],2,'二腹肌切一半：前腹 V3、後腹 VII！','二腹肌前腹＝V3 (第一咽弓)；後腹＝VII (第二咽弓)！','二腹肌前腹由 V3 支配。','C正確。','A、B、D皆屬第二咽弓(VII)。','萬年必考！'],
+      ['h04','head',2,'M108C-8',null,0,'下列何條顏面神經（CN VII）的分支不參與「口部」的表情運動？',['顳支（Temporal branch）','顴支（Zygomatic branch）','頰支（Buccal branch）','下頜緣支（Marginal mandibular branch）'],0,'五分支由上到下 T-Z-B-M-C，最上面的離嘴巴最遠！','Temporal branch 管額頭與耳周，離口部最遠！','顳支主要支配額腹與耳周肌。','A正確。','B、C、D皆參與上唇、嘴角或下唇表情。','口訣：Two Zebras Bit My Cat！'],
+      ['h05','head',2,'M108C-11',null,0,'腮腺切除時為了保留顏面神經，常和腮腺分泌管（parotid duct）併行的顏面神經分支是？',['頸支','下頜緣支','頰支（Buccal branch）','顴支'],2,'腮腺管穿過「頰肌」，伴行哪一支？','腮腺管穿頰肌 → 伴行頰支(Buccal branch)！','外科醫師常沿腮腺管尋找頰支。','C正確。','A、B、D皆不與腮腺管並行。','腮腺管開口於上頜第二大臼齒對面頰黏膜！'],
+      ['h06','head',2,'M105C-53',null,0,'在腮腺（parotid gland）實質內，顏面神經與血管由淺至深的相對位置為？',['位於外頸動脈與下頜後靜脈兩者的淺層','位於動脈淺層、靜脈深層','位於動脈與靜脈兩者的深層','位於靜脈淺層、動脈深層'],0,'腮腺三明治由外到內：神 → 靜 → 動！','腮腺由淺到深：VII(神) → 下頜後靜脈(靜) → ECA(動)！','顏面神經在最淺層，腮腺手術最易誤傷。','A正確。','B、C、D順序皆錯。','口訣「神靜動」穩拿分！'],
+      ['h07','head',2,'M105C-60',null,0,'檢查腮腺管（parotid duct）在口腔內的開口位置應觀察何處？',['舌外側緣','下齒槽嵴外側臉頰','上唇正下方','上頜第二大臼齒對面的頰黏膜'],3,'用舌頭舔自己上排後牙旁邊的臉頰內側！','腮腺管開口＝上頜第二大臼齒 (upper 2nd molar) 對面頰黏膜！','腮腺管穿過頰肌開在上頜第二大臼齒對面。','D正確。','A、B、C皆錯。','超經典臨床解剖題！'],
+      ['h08','head',2,'M105C-50',null,0,'新生兒使用產鉗時容易造成顏面神經麻痺，是因為新生兒尚未發育出哪個保護構造？',['腮腺太小','尚未長出乳突（Absence of the mastoid process）','喙突太小','頂骨結節平坦'],1,'成人莖乳孔藏在耳朵後面哪塊硬骨頭底下？','新生兒無乳突(mastoid process) → 莖乳孔外 VII 就在皮下！','成人乳突擋在莖乳孔後面保護 VII；新生兒無乳突易被產鉗壓傷。','B正確。','A、C、D皆非主因。','看到 newborn + forceps 立刻選 mastoid process！'],
+      ['h09','head',2,'M109C-19',null,0,'小花發現旁人說話突然變成吵雜刺耳的噪音（聽覺過敏 hyperacusis），最可能是哪條神經受損？',['前庭耳蝸神經（CN VIII）','大耳神經','顏面神經（CN VII）','耳顳神經'],2,'中耳拉住鐙骨的煞車肌斷了！','聲音變刺耳(Hyperacusis)＝鐙骨肌麻痺＝CN VII！','鐙骨肌由 VII 支配，麻痺時無法減弱聽小骨振動。','C正確。','A(VIII)是耳聾耳鳴；B、D只管皮膚感覺。','中耳兩小肌：鐙骨肌(VII)、鼓膜張肌(V3)！'],
+      ['h10','head',2,'BM109C-3',null,0,'車禍導致顳骨岩部（petrous part）粉碎性骨折並在相鄰顳葉皮質出現大血腫，最「不可能」出現何種症狀？',['味覺喪失','無法分泌唾液','體運動或體感覺失調（ataxia）','顏面麻痺（facial palsy）'],2,'岩部骨折連考三年，答案永遠是哪個小腦/背柱症狀？','顳骨岩部骨折最不可能＝Ataxia (失調)！','岩部內含 VII、VIII、IX 小分支；Ataxia 是小腦或背柱問題。','C正確。','A、B、D皆可能因 VII/IX 受損出現。','秒殺送分題！'],
+      ['h11','head',3,'M108C-7',null,0,'關於顏面感覺，下列敘述何者錯誤？',['額部與頭頂由滑車上與眶上神經(V1)支配','耳前到顳部由耳顳神經(V3)支配','上唇與下唇皆由 CN V3 供應感覺神經','鼻尖處的感覺由 CN V1 負責'],2,'嘴巴切開 V2 與 V3：上唇歸誰、下唇歸誰？','上唇 V2(眶下)、下唇 V3(頦神經)、鼻尖 V1(外鼻神經)！','上唇由 V2 眶下神經支配，下唇才是 V3 頦神經。','C錯。','A、B、D皆正確。','鼻尖＝V1 外鼻神經是超級常考例外！'],
+      ['h12','head',3,'M105C-83',null,0,'鼻尖（tip of the nose）皮膚的感覺由下列哪一條神經支配？',['滑車上神經','滑車下神經','外鼻神經（External nasal n.）','眶下神經'],2,'V1 前篩神經的末端沿鼻樑滑下來到鼻尖！','鼻尖＝V1 外鼻神經 (External nasal nerve)！','外鼻神經從鼻骨下緣鑽出管鼻尖。','C正確。','A額中線；B內眼角；D鼻翼與上唇(V2)。','必背例外！'],
+      ['h13','head',3,'M105C-107',null,0,'外耳道出現帶狀疱疹水泡，可能是下列神經受感染，除了何者？',['三叉神經下頜支（V3）','顏面神經（VII）','迷走神經（X）','前庭耳蝸神經（VIII）'],3,'哪一條神經只管聽覺平衡，完全不管皮膚？','外耳道皮膚＝V3、VII、X；VIII 無皮膚感覺！','VIII 只有 SSA，沒有 GSA。','D正確。','A、B(Ramsay Hunt)、C皆管外耳道皮膚。','純感覺 1, 2, 8 都不管皮膚！'],
+      ['h14','head',3,'BM114-28',null,0,'下列哪一條肌肉「不是」由三叉神經下頜支（CN V3）支配？',['翼外肌','鼓膜張肌（Tensor tympani）','腭舌肌（Palatoglossus）','張腭帆肌（Tensor veli palatini）'],2,'V3＝4咀嚼+2口底+2 Tensor，哪個是軟腭/舌肌歸 X？','看到 Tensor 想 V3；腭舌肌歸 CN X！','腭舌肌由迷走神經咽神經叢支配。','C正確。','A、B、D全歸 V3。','必考例外！'],
+      ['h15','head',3,'BM109C-15',null,0,'請選出正確的耳顳神經（auriculotemporal nerve）描述。',['為 CN V3 的分支，負責腮腺的一般體感覺','負責耳朵後面的一般體感覺','含有舌咽神經的特殊臟器感覺（SVA）','近端兩根分支夾住副腦膜動脈（accessory meningeal a.）'],0,'耳顳神經管耳前/TMJ/腮腺，起點兩根夾哪條動脈？','耳顳神經兩根夾「中腦膜動脈 (MMA)」，順載 IX 副交感(GVE)！','A完全正確。','B錯(耳後頸神經叢)；C錯(載的是GVE)；D錯(夾的是中腦膜動脈)。','謝老師講義紅字考點！'],
+      ['h16','head',3,'BM109C-13',null,0,'請選出「錯誤」的舌頭感覺神經支配配對。',['舌前 2/3 味覺 － Facial nerve','舌前 2/3 辣覺 － Trigeminal nerve','舌後 1/3 一般體感覺 － Chorda tympani','會厭軟骨一般臟器感覺 － Vagus nerve'],2,'舌後 1/3 什麼感覺都是 IX 全包！','舌前「V3感+VII味」、舌後「全IX」、辣＝痛熱＝V3！','舌後 1/3 歸 CN IX；鼓索只管舌前 2/3 味覺。','C錯。','A、B、D皆正確。','辣不是味覺！'],
+      ['h17','head',3,'M112C-42',null,0,'舌神經（lingual nerve）不傳送下列哪一種神經功能？',['一般體感覺（GSA）','特殊臟器感覺（SVA）','一般臟器運動（GVE）','特殊臟器運動（SVE）'],3,'舌神經管不管任何骨骼肌運動？','舌神經＝V3(GSA)＋鼓索(SVA+GVE)，完全無運動！','舌神經不含任何骨骼肌運動纖維。','D正確。','A、B、C皆包含於舌神經內。','動舌頭靠的是舌下神經(XII)！'],
+      ['h18','head',4,'M108C-12',null,0,'下列何種骨頭組合「沒有」參與眼眶（orbit）的骨性構造組成？',['額骨、蝶骨','篩骨、上頜骨、淚骨','上頜骨、顴骨、腭骨','下頜骨（Mandible）、腭骨、上頜骨'],3,'眼眶七骨口訣，哪塊骨頭在下巴？','眼眶七骨：額、蝶、篩、淚、上頜、顴、腭（無下頜骨）！','下頜骨不參與眼眶。','D正確。','A、B、C皆為眼眶七骨。','腭骨佔眶底後方一小塊，有參與！'],
+      ['h19','head',4,'M112C-44',null,0,'下列哪一個構造無法在眼眶（orbit）中觀察到？',['中央凹（Fovea centralis）','緻密斑（Macula densa）','前篩靜脈','額神經'],1,'哪個英文名詞長在腎臟裡？','眼黃斑＝Macula lutea；腎緻密斑＝Macula densa！','Macula densa 在腎臟遠曲小管。','B正確。','A、C、D皆在眼眶內。','英文雙胞胎陷阱！'],
+      ['h20','head',4,'M105C-17',null,0,'穿過上眶裂但位於總腱環（annulus of Zinn）之外的構造，包含下列所有，除了？',['淚腺神經','額神經','滑車神經（IV）','下眼靜脈（Inferior ophthalmic v.）'],3,'總腱環外口訣 LFT + 哪一條靜脈？','總腱環外＝LFT (淚、額、滑車IV) ＋ 上眼靜脈！','下眼靜脈不在環外標準名單。','D正確。','A、B、C皆為 LFT 環外神經。','3秒秒殺！'],
+      ['h21','head',4,'BM111C-29',null,0,'眼球在眼眶中的運動，最不易受下列哪個構造影響？',['外側瞼韌帶（Lateral palpebral ligament）','內側制動韌帶（Medial check ligament）','懸韌帶（Suspensory ligament）','外側制動韌帶'],0,'Palpebral 指的是眼皮還是眼球？','Palpebral 管眼皮；Check(鍊子)與 Suspensory(吊床)管眼球！','外側瞼韌帶只固定眼瞼板。','A正確。','B、C、D皆影響眼球轉動。','認字根 palpebral = eyelid！'],
+      ['h22','head',4,'BM111C-25',null,0,'請選出正確的眼球及眼眶構造角度描述。',['視軸（Optical axes）互為垂直','眶軸（Orbital axes）互為平行','眼眶外側壁延伸線夾角為 45 度','眼眶內側壁（Medial walls）互為平行'],3,'三角度口訣：外 90、眶 45、視與內側壁平行！','外側壁 90°、眶軸 45°、視軸與內側壁平行(0°)！','兩側內側壁貼著鼻子大致平行。','D正確。','A(平行)、B(45°)、C(90°)皆錯。','謝老師講義紅字必考！'],
+      ['h23','head',4,'BM111C-26',null,0,'眼球的內旋（intorsion）運動，是眼球以下列哪個軸向轉動？',['垂直軸','眶軸','橫軸','前後軸（Anteroposterior axis）'],3,'像方向盤一樣扭轉是繞哪條軸？','方向盤扭轉(intorsion/extorsion)＝前後軸(A-P axis)！','垂直軸管內外展、橫軸管上下、前後軸管內外旋。','D正確。','A、B、C皆錯。','必背！'],
+      ['h24','head',4,'BM111C-27',null,0,'眼球做內旋（intorsion）運動時，不需要下列哪一條眼外肌？',['上直肌（Superior rectus）','上斜肌（Superior oblique）','下直肌（Inferior rectus）','（上直與上斜皆需要）'],2,'看第一個字：上字頭內旋、下字頭外旋！','上字頭(SR+SO)做內旋；下字頭(IR+IO)做外旋！','下直肌負責外旋(extorsion)。','C正確。','A、B皆做內旋。','連考多年！'],
+      ['h25','head',4,'M108C-14',null,0,'關於雙眼九方位眼球運動的敘述，何者錯誤？',['兩眼水平看右用右外直肌＋左內直肌','兩眼看右下僅會使用到下斜肌（Inferior oblique）','兩眼看正上方用上直肌＋下斜肌','兩眼看正下方用上斜肌＋下直肌'],1,'斜肌上下相反！看右下時用下直肌＋上斜肌！','往上看全歸 III(SR+IO)；往下看三格全用上斜肌(SO, IV)！','下斜肌是往上看的肌肉，且雙眼看右下用右IR＋左SO。','B錯。','A、C、D皆正確。','口訣 LR6SO4！'],
+      ['h26','head',4,'BM113-25',null,0,'下列哪一個眼球運動，「不需要」使用到上斜肌（superior oblique）？',['視野往右上看','視野往右下看','視野往正下看','視野往左下看'],0,'上斜肌是往下看的肌肉，哪個方向是往上？','往上看三格完全用不到上斜肌(SO)！','往右上看只用右上直肌＋左下斜肌。','A正確。','B、C、D皆需上斜肌。','秒殺題！'],
+      ['h27','head',4,'M112C-1',null,0,'下列關於下斜肌（inferior oblique）的描述，何者錯誤？',['由動眼神經支配','可讓瞳孔朝下朝外側觀看','起點位於上頜骨','終點附著於眼球後半部'],1,'下斜肌名字與上下相反！','下斜肌讓瞳孔「朝上、朝外」；起自上頜骨(唯一不從總腱環起始)！','下斜肌收縮使瞳孔朝上、朝外。','B錯。','A、C、D皆正確。','測試姿勢：先內收再往上看！'],
+      ['h28','head',4,'M105C-96',null,0,'左眼出現眼瞼下垂（ptosis）且眼球偏向外側（abduction），最可能受損的神經是？',['滑車神經（IV）','外旋神經（VI）','動眼神經（III）','上頸交感神經節'],2,'只剩外直肌(VI)和上斜肌(IV)在拉，眼球變 down and out！','CN III 麻痺＝眼瞼下垂＋眼球 down and out＋瞳孔放大！','動眼神經支配提上眼瞼肌與大部分眼外肌。','C正確。','A垂直複視；B水平複視偏內；D眼球不偏。','III 與 IV 在中腦都夾在 PCA 與 SCA 之間！'],
+      ['h29','head',4,'BM109C-1',null,0,'春嬌發現志明突然變成「左右兩個」志明（水平複視），最可能是哪條腦神經受損？',['眼神經（V1）','視神經（II）','外旋神經（VI）','滑車神經（IV）'],2,'左右兩個＝水平複視＝外直肌沒力！','水平複視＝CN VI (橋延交界出、不交叉)；垂直複視＝CN IV！','外直肌由外展神經(VI)支配。','C正確。','A感覺；B失明；D上下兩個(垂直複視)。','VI 從橋腦與延腦交界出來，不是中腦！'],
+      ['h30','head',4,'M108C-16',null,0,'下列何條動脈「不」來自於眼動脈（ophthalmic artery）的分支？',['視網膜中央動脈','淚動脈','眶上動脈','眶下動脈（Infraorbital artery）'],3,'名字有 orbit 卻來自上頜動脈(ECA)的叛徒！','眶下動脈＝上頜動脈第三段分支，非眼動脈！','眼動脈來自 ICA(走視神經管)，眶下動脈來自上頜動脈。','D正確。','A(終末動脈)、B、C皆源自眼動脈。','超愛考！'],
+      ['h31','head',5,'M108C-6',null,0,'關於頭皮（SCALP）構造的敘述，何者正確？',['支持頭皮的血管主要在第 4 層疏鬆結締組織','Scalp proper 指的是 Skin + Dense CT + Aponeurosis','帽狀腱膜層僅由額枕肌組成','額枕肌與顳肌皆由 CN VII 支配'],1,'前三層 S-C-A 黏緊像帽子在頭骨上滑動！','Scalp proper＝S+C+A；血管在第2層C；第4層L危險層！','前三層合稱 scalp proper。','B正確。','A錯(第2層)；C錯(一片腱膜)；D錯(顳肌V3)。','撞到腫一包(goose egg)是因第2層緻密！'],
+      ['h32','head',5,'M105C-41',null,0,'下列關於頭皮（scalp）的敘述，何者「錯誤」？',['疏鬆結締組織位於帽狀腱膜下腔','頭皮豐富動脈位於緻密皮下組織層','頭皮「完全」由三叉神經支配','帽狀腱膜下層稱為頭皮危險空間'],2,'後半個頭皮歸誰管？','頭皮前半 V、後半頸神經(C2-C3大枕/小枕)！','看到「完全(exclusively)」直接警覺。','C錯。','A、B、D皆正確。','秒殺陷阱！'],
+      ['h33','head',5,'BM109C-18',null,0,'關於大腦腦膜（Meninges）的敘述，何者錯誤？',['硬腦膜分骨膜層與腦膜層','蜘蛛膜不會延伸入腦溝之中','橫竇（Transverse sinus）位於小腦鐮（Falx cerebelli）','大腦鐮往前附著於篩骨雞冠（crista galli）'],2,'橫竇橫著走，藏在哪片橫蓋的帳篷後緣？','橫竇在「小腦天幕(Tentorium cerebelli)」後緣，非小腦鐮！','小腦鐮裡只有小枕竇。','C錯。','A、B、D皆正確。','小腦天幕前端綁在前後床突！'],
+      ['h34','head',5,'M105C-30',null,0,'由下矢狀竇（ISS）與大腦大靜脈（vein of Galen）匯合而成的靜脈竇是？',['右橫竇','左橫竇','乙狀竇','直竇（Straight sinus）'],3,'大腦鐮與小腦天幕交界處的靜脈竇！','ISS ＋ Galen ＝ 直竇；竇匯後「SSS右轉、直竇左轉」！','直竇收 ISS 與 Galen 靜脈的血。','D正確。','A多接SSS；B多接直竇；C接IJV。','上岩竇連海綿竇與橫竇，下岩竇連海綿竇與 IJV！'],
+      ['h35','head',5,'M105C-29',null,0,'在海綿竇（cavernous sinus）內，直接緊貼內頸動脈（ICA）走在竇腔中央的是哪條腦神經？',['視神經（II）','動眼神經（III）','滑車神經（IV）','外旋神經（VI）'],3,'唯一跟 ICA 泡在海綿竇中央的神經！','海綿竇：6(VI)泡水中央；3, 4, V1, V2 貼外側壁！','外旋神經緊貼 ICA 穿過海綿竇中央。','D正確。','A不經過；B、C在外側壁。','眼動脈是 ICA 穿出後才分出，不經海綿竇！'],
+      ['h36','head',5,'M105C-45',null,0,'拔除上排第三大臼齒後引發感染導致海綿竇血栓，感染最可能經由何處擴散？',['內眥靜脈','翼靜脈叢（Pterygoid plexus）','下齒槽靜脈','眶下靜脈'],1,'上排後牙靜脈匯進顳下窩的哪個靜脈叢？','上唇鼻翼→眼靜脈；上排後牙→翼靜脈叢(無瓣膜倒流海綿竇)！','上排後牙經翼靜脈叢與導靜脈連通海綿竇。','B正確。','A是上唇危險三角路徑；C是下排牙。','翼靜脈叢不收舌靜脈(直接入IJV)！'],
+      ['h37','head',5,'M105C-26',null,0,'太陽穴側面（翼點）遭擊打後短暫昏迷、清醒一陣子後又昏迷形成硬膜外血腫，破裂的血管最可能是？',['上大腦動脈','後大腦動脈','椎動脈','中腦膜動脈（Middle meningeal a.）'],3,'翼點最薄，底下貼著從棘孔進來的哪條動脈？','翼點＋清醒期＋硬膜外血腫＝中腦膜動脈(上頜動脈→ECA)！','中腦膜動脈破裂導致動脈性硬膜外血腫。','D正確。','A、B、C皆非。','止血要綁上頜/外頸/總頸，綁 ICA 沒用！'],
+      ['h38','head',5,'M105C-37',null,0,'下列哪一條動脈「不」參與大腦動脈環（Circle of Willis）的形成？',['前大腦動脈（ACA）','內頸動脈（ICA）','後交通動脈（PCom）','上小腦動脈（Superior cerebellar a.）'],3,'Circle of Willis 只有大腦動脈與交通動脈！','Circle of Willis 不含 MCA 與小腦動脈(SCA)！','上小腦動脈源自基底動脈，在環外。','D正確。','A、B、C皆在環上。','PCA 來自基底動脈頂端，不是 ICA 直接分出！'],
+      ['h39','head',6,'M108C-1',null,0,'有關顳頜關節（TMJ）之敘述，下列何者正確？',['莖突下頜韌帶附著在下頜骨舌部（lingula）','蝶骨下頜韌帶附著在下頜角','翼外肌（lateral pterygoid）收縮造成下頜骨前引（protrusion）','TMJ 關節盤由彈性軟骨構成'],2,'口訣 Spheno-Lingula、Stylo-Angle；纖維軟骨盤！','翼外肌＝唯一前引與張大口；關節盤＝纖維軟骨！','翼外肌拉動髁突與關節盤往前。','C正確。','A、B終點對調；D應為纖維軟骨。','必背！'],
+      ['h40','head',6,'M108C-19',null,0,'下列何種構造異常時，可能導致外耳道的轉移痛而時常誤診？',['副鼻竇','顳顎關節（TMJ）','內耳道','翼腭窩'],1,'跟外耳道共用「耳顳神經(V3)」的是誰？','TMJ 與外耳道共用耳顳神經(V3) → 轉移痛！','大腦分不清同一條神經的痛覺來源。','B正確。','A、C、D皆非。','耳顳神經剛好走在 TMJ 正後方！'],
+      ['h41','head',6,'M105C-72',null,0,'翼外肌（lateral pterygoid）可協助下列下頜動作，除了？',['張口（Depression）','前引（Protraction）','左右磨動','後縮（Retraction）'],3,'翼外肌只會往前拉，把下巴往後拉靠誰？','後縮(Retraction)＝顳肌後部水平纖維！','翼外肌無法做後縮動作。','D正確。','A、B、C皆可。','秒殺題！'],
+      ['h42','head',6,'BM109C-9',null,0,'請問下列哪一個構造「沒有」跟翼腭窩（pterygopalatine fossa）相連通？',['蝶腭孔','棘孔（Foramen spinosum）','下眶裂','圓孔'],1,'背出不通翼腭窩四大常客！','不通翼腭窩：棘孔、卵圓孔、視神經管、前顱窩！','棘孔通往中顱窩與顳下窩，不通翼腭窩。','B正確。','A、C、D皆通翼腭窩。','謝老師每年必考題組！'],
+      ['h43','head',6,'M108C-20',null,0,'腫瘤破壞翼腭窩（pterygopalatine fossa）構造時，下列何者情況「較不易」發生？',['乾眼症','鼻腔乾燥','喪失上顎黏膜一般感覺','瞳孔遇到強光無法正常縮小'],3,'縮瞳走眼眶裡的哪個神經節？','縮瞳走睫狀神經節(III)，不經過翼腭窩！','翼腭窩腫瘤不影響瞳孔對光反射。','D正確。','A、B、C皆受翼腭神經節與 V2 影響。','必考！'],
+      ['h44','head',6,'BM111C-19',null,0,'經過翼腭窩的神經當中，沒有負責哪個腺體的支配？',['鼻腺','淚腺','腭腺','腮腺（Parotid gland）'],3,'腮腺歸 IX 走顳下窩耳神經節！','腮腺＝IX 耳神經節，完全不走翼腭窩！','翼腭神經節管淚、鼻、腭、咽腺。','D正確。','A、B、C皆由翼腭神經節支配。','送分題！'],
+      ['h45','head',6,'M111C-33',null,0,'經過翼腭窩的神經，沒有負責下列哪一個構造的神經支配？',['鼻腔','軟腭','喉咽（Laryngopharynx）','口咽'],2,'最下面的喉咽(與舌頭)不歸翼腭窩！','翼腭窩不管「喉咽(X)」與「舌頭」！','喉咽由迷走神經內喉神經支配。','C正確。','A、B直通；D依講義扁桃腺有腭小神經，故選喉咽。','若把喉咽換成「舌」，就選舌！'],
+      ['h46','head',7,'M108C-24',null,0,'組成軟腭的肌肉皆由迷走神經（CN X）支配，除了？',['張腭帆肌（Tensor veli palatini）','提腭帆肌','腭咽肌','腭舌肌'],0,'軟腭五肌唯一例外！','張腭帆肌＝CN V3，其餘軟腭肌全歸 CN X！','看到 Tensor 就選 V3。','A正確。','B、C、D皆歸 X。','必考！'],
+      ['h47','head',7,'M111C-52',null,0,'下列哪一條舌外肌的神經支配明顯異於其他三者？',['頦舌肌','舌骨舌肌','莖突舌肌','腭舌肌（Palatoglossus）'],3,'舌肌全歸 XII，唯一叛徒是？','腭舌肌＝CN X (負責抬升舌根)！','腭舌肌同時構成軟腭前柱，歸迷走神經。','D正確。','A、B、C歸 XII。','必考例外！'],
+      ['h48','head',7,'BM113-20',null,0,'請將口底肌肉由深而淺（從舌頭往頸部皮膚）正確排列：',['Mylohyoid - Styloglossus - Hyoglossus - Palatoglossus','Inferior longitudinal - Geniohyoid - Genioglossus - Mylohyoid','Superior longitudinal - Anterior digastric - Genioglossus - Geniohyoid','Inferior longitudinal - Genioglossus - Geniohyoid - Anterior belly of digastric'],3,'舌頭(glossus)一定在舌骨(hyoid)上面！','口底由舌往皮膚：下縱肌 → 頦舌(glossus) → 頦舌骨(hyoid) → 二腹前！','舌在舌骨上方，故 Genioglossus 必在 Geniohyoid 之前。','D正確。','A、B、C順序皆誤。','看 glossus 在 hyoid 之前即可秒殺！'],
+      ['h49','head',7,'M105C-54',null,0,'關於舌骨舌肌（hyoglossus），它位於下列構造的「深面（deep to）」，除了？',['舌動脈（Lingual artery）','舌下神經（XII）','舌神經（Lingual n.）','下頜舌骨肌與頷下腺'],0,'Hyoglossus 三明治：神經在外、哪條血管藏裡面？','舌動脈藏在舌骨舌肌「深面(內側)」！','舌骨舌肌位於舌動脈的淺面(superficial to)。','A正確。','B、C、D皆貼在其外側。','必背三明治！'],
+      ['h50','head',7,'BM111C-16',null,0,'小瓜進食時吞嚥困難伴隨嗆咳，下列肌肉何者「最不可能」出問題？',['張腭帆肌','腭舌肌','頰肌（Buccinator）','莖突咽肌'],2,'嗆咳是咽期問題，哪條只在口腔期推食物？','吞嚥嗆咳連考四年，最不可能＝頰肌(VII)！','頰肌只管口腔期把食物推回牙齒間。','C正確。','A、B、D皆為咽期關鍵肌。','下一題常接著問該肌神經 → 選 VII！'],
+      ['h51','head',7,'M105C-58',null,0,'請病人伸舌時舌尖向左側偏斜，最可能受損的神經是？',['右側舌神經','左側舌神經','右側舌下神經','左側舌下神經'],3,'壞哪邊、舔哪邊！','伸舌偏左＝左側舌下神經 (Left CN XII) 受損！','左側頦舌肌無力，被右側推向左邊。','D正確。','A、B管感覺不歪；C會偏右。','秒殺題！'],
+      ['h52','head',7,'M109C-31',null,0,'腭扁桃腺（palatine tonsil）的血液供應「主要」來自下列何者的分支？',['顏面動脈（Facial artery）','下齒槽動脈','舌動脈','上頜動脈'],0,'主動脈與主靜脈都叫 Facial！','扁桃腺主動脈＝顏面動脈(tonsillar br.)；絕不含上甲狀腺動脈！','顏面動脈扁桃腺支穿過上咽縮肌直接供應。','A正確。','C、D為次要分支；B不供應。','前柱 palatoglossus、後柱 palatopharyngeus！'],
+      ['h53','head',8,'BM109C-11',null,0,'請選出「錯誤」的副鼻竇／管道與連通鼻道配對。',['蝶竇 － 蝶篩隱窩','額竇 － 中鼻道','前篩竇 － 中鼻道','鼻淚管（Nasolacrimal duct）－ 上鼻道'],3,'哭的時候會流鼻水，鼻淚管開在哪個鼻道？','鼻淚管獨自開在「下鼻道 (Inferior meatus)」！','下鼻道沒有副鼻竇，只收容鼻淚管。','D錯。','A、B、C皆正確。','上頜竇開在中鼻道半月裂孔！'],
+      ['h54','head',8,'M112C-39',null,0,'下列哪一條神經「不」負責鼻腔呼吸上皮的神經支配？',['鼻腭神經','翼管神經','嗅神經（Olfactory nerve）','腭神經'],2,'嗅神經只管最上面一小塊嗅區！','嗅神經不管呼吸上皮！','呼吸上皮靠 V1/V2 感覺與翼管神經副交感。','C正確。','A、B、D皆支配呼吸上皮。','鼻腔五動脈不含「下唇動脈」與「小腭動脈」！'],
+      ['h55','head',8,'BM111C-32',null,0,'鼻腔的動脈血液供應「不包含」下列哪一條血管？',['蝶腭動脈','大腭動脈','上唇動脈','下唇動脈（Inferior labial a.）'],3,'哪一條只在下巴碰不到鼻子？','鼻腔五動脈＝2眼(前後篩)+2上頜(蝶腭/大腭)+1顏面(上唇)；無下唇/小腭！','下唇動脈只供應下唇。','D正確。','A、B、C皆匯入 Kiesselbach 流鼻血區。','3連考送分題！'],
+      ['h56','head',9,'M109C-29',null,0,'請選出「錯誤」的聽小骨（auditory ossicle）描述。',['鐙骨底（base of stapes）貼於圓窗（round window）上面','錘骨柄貼於鼓膜內側','皆位於中耳','鼓膜張肌附著於錘骨柄'],0,'鐙骨底封住的是卵圓窗還是圓窗？','鐙骨底貼「卵圓窗 (oval window)」，圓窗由第二鼓膜封住！','A把卵圓窗寫成圓窗。','A錯。','B、C、D皆正確。','鼓膜光錐在前下、切鼓膜選下方！'],
+      ['h57','head',9,'BM111C-14',null,0,'下列哪個構造「不屬於」內耳的膜性迷路（membranous labyrinth）？',['橢圓囊（Utricle）','耳蝸管（Cochlear duct）','球囊（Saccule）','骨半規管（Semicircular canal）'],3,'看英文字尾：canal 是骨，duct 是膜！','canal＝骨迷路、duct＝膜迷路；圓窗是骨洞絕非膜！','Semicircular canal 屬骨迷路，膜迷路叫 semicircular duct。','D正確。','A、B、C皆屬膜迷路。','壺腹嵴感知旋轉(角加速度)，斑感知線性加速度！'],
+      ['h58','head',9,'M111C-48',null,0,'以下構造，何者無法在中耳（tympanic cavity）中觀察到？',['鼓膜張肌','鼓索神經','顏面神經','岩大神經（Greater petrosal nerve）'],3,'岩大神經在膝狀神經節就往前衝去中顱窩了！','岩大神經不進中耳；中耳炎波及鼓索會喪失舌前 2/3 味覺！','岩大神經直接往前穿出顳骨，不經過鼓室。','D正確。','A、B、C皆在中耳可見。','內耳唯一血供＝迷路動脈(終末動脈)！']
+    ];
+
+    const BANK = RAW_QS.map(r => ({
+      id: r[0], zone: r[1], ch: r[2], code: r[3], examTag: r[4], examNum: r[5],
+      q: r[6], opts: r[7], ans: r[8], hint: r[9], mnemonic: r[10],
+      exp: { intuition: r[11], correctReason: r[12], wrongReasons: r[13], trap: r[14] }
+    }));
+    const BANK_MAP = Object.fromEntries(BANK.map(q => [q.id, q]));
+
+    // ==================== 36 組口訣館 ====================
+    const MNEM_CATS = ['全部', '🥇 頸部 36%', '🥈 腦神經 12%', '🥉 頭部 52%'];
+    const MNEMONICS = [
+      ['🥇 頸部 36%','外頸動脈 8 支與冒牌貨','1內(<span class="cloak">升咽</span>) 2後(<span class="cloak">枕/耳後</span>) 3前(<span class="cloak">上甲/舌/顏面</span>)＋2終末(<span class="cloak">上頜/顳淺</span>)；冒牌：<span class="cloak">下甲狀腺/升頸/深頸/眼動脈</span>'],
+      ['🥇 頸部 36%','頸部淋巴結沿靜脈','淺頸沿 <span class="cloak">EJV</span>、深頸沿 <span class="cloak">IJV</span>；<span class="cloak">omohyoid</span> 分上下深頸；Jugulodigastric＝扁桃腺、Jugulo-omohyoid＝舌'],
+      ['🥇 頸部 36%','舌骨上下肌神經','前2 <span class="cloak">V3</span>、後2 <span class="cloak">VII</span>；G-T 夾心餅(<span class="cloak">Geniohyoid/Thyrohyoid</span>)＝<span class="cloak">C1 搭 XII</span>；其餘下肌＝頸襻'],
+      ['🥇 頸部 36%','頸部深筋膜三大陷阱','包覆不包 <span class="cloak">頸闊肌/EJV/甲狀腺</span>；頸動脈鞘不含 <span class="cloak">ECA/頸襻</span>；<span class="cloak">Thyroid capsule</span> 非氣管前筋膜'],
+      ['🥇 頸部 36%','頸部三角秒殺','唯一單一＝<span class="cloak">頦下(左右前腹)</span>；枕三角不碰鎖骨；後頸三角＝<span class="cloak">lateral cervical region</span>'],
+      ['🥇 頸部 36%','椎前肌與斜角肌','斜角肌附肋 <span class="cloak">1, 1, 2</span>；頭長在頸長 <span class="cloak">上外側</span>；分界＝<span class="cloak">臂叢＋鎖骨下動脈</span>'],
+      ['🥇 頸部 36%','頸根部由前到後','<span class="cloak">鎖骨 → 鎖骨下靜脈 → 前斜角肌 → 鎖骨下動脈 → 臂神經叢 → 中斜 → 後斜</span>'],
+      ['🥇 頸部 36%','咽縮肌四道縫隙','1.<span class="cloak">提耳升</span>(無張腭帆)｜2.<span class="cloak">莖IX韌</span>｜3.<span class="cloak">內喉上喉</span>｜4.<span class="cloak">喉返下喉</span>'],
+      ['🥇 頸部 36%','喉軟骨與韌帶','3單(<span class="cloak">甲、環、會厭</span>)＋3對(<span class="cloak">A-C-C</span>)；前庭韌帶＝<span class="cloak">方形膜下緣</span>；聲帶韌帶＝<span class="cloak">彈性圓錐上緣</span>'],
+      ['🥇 頸部 36%','喉內肌與喉神經','唯一開聲門＝<span class="cloak">後環杓肌</span>；唯一外喉＝<span class="cloak">環甲肌(高音)</span>；感覺：<span class="cloak">聲帶上內喉、下喉返</span>'],
+      ['🥇 頸部 36%','非典型頸椎與高度','C1無體無棘、C2齒突、C7長不分叉<span class="cloak">有橫突孔</span>；高度：<span class="cloak">C3舌骨、C4分叉、C6環軟</span>'],
+      ['🥇 頸部 36%','頸動脈竇體與鎖骨下','<span class="cloak">竇量壓力、體量化學</span>；鎖骨下 1段＝<span class="cloak">椎/內胸/甲狀頸幹</span>、2段＝<span class="cloak">肋頸幹(深頸/最上肋間)</span>'],
+      ['🥈 腦神經 12%','腦神經四串號碼','純感 <span class="cloak">1,2,8</span>｜副交感 <span class="cloak">3,7,9,10</span>｜動眼球 <span class="cloak">3,4,6</span>｜味覺 <span class="cloak">7,9,10 (無5)</span>'],
+      ['🥈 腦神經 12%','G vs. S 3 秒尺','手腳軀幹也有＝<span class="cloak">G</span>；頭頸限定(五感/咽弓)＝<span class="cloak">S</span>；平滑肌腺體一律＝<span class="cloak">GVE</span>'],
+      ['🥈 腦神經 12%','SVE 四大動作','咽弓骨骼肌＝<span class="cloak">咬、閉眼/表情、吞嚥、講話</span>；畏光/乾眼/複視/眼瞼下垂/失語皆非'],
+      ['🥈 腦神經 12%','三叉出顱孔洞','<span class="cloak">Standing Room Only</span>：V1上眶裂 → V2圓孔 → V3卵圓孔；<span class="cloak">破裂孔</span>軟骨塞住'],
+      ['🥈 腦神經 12%','頭部四大副交感節','<span class="cloak">睫(III)、翼(VII)、頷(VII)、耳(IX)</span>；膝狀/三叉是感覺節不換元！'],
+      ['🥈 腦神經 12%','味覺三級中樞路徑','7膝/9,10下 → <span class="cloak">延腦孤束核吻側部(NTS)</span> → <span class="cloak">同側中央被蓋束</span> → <span class="cloak">視丘VPM</span> → <span class="cloak">島葉前部(BA43)</span>'],
+      ['🥉 頭部 52%','顏面神經公車 5 站','內耳道(全毀+VIII) → 膝狀(淚) → 鐙骨肌(<span class="cloak">刺耳</span>) → 鼓索(味/口水) → 莖乳孔(<span class="cloak">表情</span>)'],
+      ['🥉 頭部 52%','腮腺三明治由淺到深','<span class="cloak">神(VII) → 靜(下頜後靜脈) → 動(ECA)</span>；頰支伴腮腺管開在上第二大臼齒'],
+      ['🥉 頭部 52%','顳骨岩部骨折','傷 VII/VIII/IX；最不可能出現＝<span class="cloak">Ataxia (失調)</span>'],
+      ['🥉 頭部 52%','臉部分區＋鼻尖例外','眼上V1、眼到口V2(下眼瞼/上唇)、口下V3；<span class="cloak">鼻尖＝V1外鼻神經</span>'],
+      ['🥉 頭部 52%','V3 運動支清單','<span class="cloak">4咀嚼 ＋ 2口底(下頜舌骨/二腹前) ＋ 2 Tensor(鼓膜張/張腭帆)</span>'],
+      ['🥉 頭部 52%','舌頭神經分區','前2/3＝<span class="cloak">V3感+VII味</span>；後1/3＝<span class="cloak">全IX</span>；會厭＝<span class="cloak">X</span>；辣＝<span class="cloak">V3痛熱</span>'],
+      ['🥉 頭部 52%','眼眶七骨與總腱環外','七骨：<span class="cloak">額蝶篩淚上頜顴腭</span>；環外：<span class="cloak">LFT ＋ 上眼靜脈</span>'],
+      ['🥉 頭部 52%','眼眶三角度與內外旋','外側壁 <span class="cloak">90°</span>、眶軸 <span class="cloak">45°</span>、視軸 <span class="cloak">平行</span>；<span class="cloak">上字頭內旋、下字頭外旋</span>'],
+      ['🥉 頭部 52%','眼外肌神經與九方位','<span class="cloak">LR6 SO4</span> 其餘全 III；往上看全 III、往下看全用 SO'],
+      ['🥉 頭部 52%','頭皮 SCALP 五層','S+C+A＝<span class="cloak">Scalp proper</span>；第2層C血管易大出血；第4層L危險層；後半歸 C2-C3'],
+      ['🥉 頭部 52%','海綿竇與感染路徑','中央 <span class="cloak">ICA+VI</span>、側壁 III/IV/V1/V2；上唇→<span class="cloak">眼靜脈</span>、上後牙→<span class="cloak">翼靜脈叢</span>'],
+      ['🥉 頭部 52%','硬膜外血腫與 Willis','翼點＋清醒期＝<span class="cloak">中腦膜動脈(ECA)</span>；Circle of Willis 不含 <span class="cloak">MCA 與 SCA</span>'],
+      ['🥉 頭部 52%','TMJ 兩韌帶與關節盤','<span class="cloak">Spheno-Lingula</span>、<span class="cloak">Stylo-Angle</span>；<span class="cloak">纖維軟骨</span>；轉移痛至外耳道＝耳顳神經'],
+      ['🥉 頭部 52%','不通翼腭窩 4 常客','<span class="cloak">棘孔、卵圓孔、視神經管、前顱窩</span>；不管瞳孔(III)、腮腺(IX)、喉咽(X)、舌'],
+      ['🥉 頭部 52%','口腔三大肌肉例外','軟腭:<span class="cloak">張腭帆(V3)</span>｜舌:<span class="cloak">腭舌(X)</span>｜咽:<span class="cloak">莖突咽(IX)</span>'],
+      ['🥉 頭部 52%','舌骨舌肌與伸舌偏斜','舌骨舌肌：<span class="cloak">神經在外、舌動脈在深面</span>；伸舌：<span class="cloak">壞哪邊、舔哪邊</span>'],
+      ['🥉 頭部 52%','鼻道開口與五動脈','蝶篩(蝶)→上(後篩)→中(額/前中篩/上頜)→下(<span class="cloak">鼻淚管</span>)；五動脈無<span class="cloak">下唇/小腭</span>'],
+      ['🥉 頭部 52%','鼓膜與內耳迷路','<span class="cloak">前下光錐、下方切開</span>；鐙骨貼<span class="cloak">卵圓窗</span>；<span class="cloak">canal＝骨、duct＝膜</span>；壺腹嵴＝旋轉']
+    ];
+
+    // ==================== Ch14 15 大三合一配合題 ====================
+    const PA = [['A','A. Optic canal'],['B','B. Superior orbital fissure'],['C','C. Cribriform plate'],['D','D. Foramen ovale'],['E','E. Stylomastoid foramen'],['F','F. Petrotympanic fissure'],['G','G. Jugular foramen'],['H','H. Canal of greater petrosal n.'],['I','I. Foramen rotundum'],['J','J. Inferior tympanic canaliculus'],['K','K. Internal acoustic meatus'],['L','L. Foramen spinosum']];
+    const PB = [['1','1. GSE'],['2','2. SVE'],['3','3. GVE'],['4','4. SSA'],['5','5. SVA'],['6','6. GSA'],['7','7. GVA']];
+    const PC = [{c:'I',s:'CN XI',n:'Accessory'},{c:'II',s:'CN II',n:'Optic'},{c:'III',s:'CN III',n:'Oculomotor'},{c:'IV',s:'CN IV',n:'Trochlear'},{c:'V',s:'CN V',n:'Trigeminal'},{c:'VI',s:'CN VI',n:'Abducent'},{c:'VII',s:'CN VII',n:'Facial'},{c:'VIII',s:'CN IX',n:'Glossopharyngeal'},{c:'IX',s:'CN XII',n:'Hypoglossal'},{c:'X',s:'CN I',n:'Olfactory'},{c:'XI',s:'CN VIII',n:'Vestibulocochlear'},{c:'XII',s:'CN X',n:'Vagus'}];
+    const MATCHING = [
+      { id:1, t:'(1) Loss lacrimation (無法流淚)', a:'H', b:'3', c:'VII', e:'淚腺 GVE(3) → VII 岩大神經出 H。' },
+      { id:2, t:'(2) Disable mouth chewing (無法咀嚼)', a:'D', b:'2', c:'V', e:'咀嚼肌 SVE(2) → V3 出卵圓孔 D。' },
+      { id:3, t:'(3) Loss sweet taste (喪失甜味)', a:'F', b:'5', c:'VII', e:'舌前 2/3 味覺 SVA(5) → VII 鼓索出岩鼓裂 F。' },
+      { id:4, t:'(4) Disable of eyeball abduction (無法外展)', a:'B', b:'1', c:'VI', e:'外直肌 GSE(1) → VI 出上眶裂 B。' },
+      { id:5, t:'(5) Disability of voice production (發聲障礙)', a:'G', b:'2', c:'XII', e:'喉內肌 SVE(2) → 迷走神經(原卷代號 XII)出頸靜脈孔 G。' },
+      { id:6, t:'(6) Dry mouth (口乾 ⚠️雙解)', a:'J', b:'3', c:'VIII', alt:[{a:'F',b:'3',c:'VII'}], e:'主解(腮腺)：IX(代號 VIII) + GVE(3) + 下鼓室小管(J)；亦接受 VII + 3 + F。' },
+      { id:7, t:'(7) Analgesia of ear auricle (耳廓痛覺喪失 ⚠️雙解)', a:'D', b:'6', c:'V', alt:[{a:'G',b:'6',c:'XII'}], e:'主解：V3(V) + GSA(6) + D；亦接受迷走耳支 XII + 6 + G。' },
+      { id:8, t:'(8) Eye elevation & intorsion (上提與內旋)', a:'B', b:'1', c:'III', e:'上直肌 GSE(1) → III 出上眶裂 B。' },
+      { id:9, t:'(9) Paralysis of facial expression (表情麻痺)', a:'E', b:'2', c:'VII', e:'表情肌 SVE(2) → VII 出莖乳孔 E。' },
+      { id:10, t:'(10) Hypersensation in mandible (下頜過敏)', a:'D', b:'6', c:'V', e:'下頜皮膚 GSA(6) → V3 出卵圓孔 D。' },
+      { id:11, t:'(11) Loss light accommodation (對光調節喪失)', a:'B', b:'3', c:'III', e:'瞳孔括約/睫狀肌 GVE(3) → III 出上眶裂 B。' },
+      { id:12, t:'(12) Loss of head balance (平衡喪失)', a:'K', b:'4', c:'XI', e:'平衡覺 SSA(4) → VIII(原卷代號 XI)出內耳道 K。' },
+      { id:13, t:'(13) Eye depression & intorsion (下壓與內旋)', a:'B', b:'1', c:'IV', e:'上斜肌 GSE(1) → IV 出上眶裂 B。' },
+      { id:14, t:'(14) Eye depression & extorsion (下壓與外旋)', a:'B', b:'1', c:'III', e:'下直肌 GSE(1) → III 出上眶裂 B。' },
+      { id:15, t:'(15) Mouth retraction (嘴角後拉 ⚠️雙解)', a:'E', b:'2', c:'VII', alt:[{a:'D',b:'2',c:'V'}], e:'主解：VII 笑肌/頰肌 SVE(2) 出 E；若指下頜後縮亦接受 V + 2 + D。' }
+    ];
+
+    // ==================== 狀態存取與智慧合併 ====================
+    function getProg(id) {
+      return window.appState.progressMap[id] || { attempts:0, correct:0, wrongCount:0, consecutiveCorrect:0, inMistakes:false, bookmarked:false, lastSeen:0 };
+    }
+    function getStatusTag(p) {
+      if (p.attempts === 0) return { key:'unseen', label:'🆕 未做', cls:'bg-sky-100 text-sky-700 dark:bg-sky-950 dark:text-sky-300' };
+      if (p.inMistakes) {
+        if (p.wrongCount >= 2) return { key:'stubborn', label:`🚨 頑固錯${p.wrongCount}次`, cls:'bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300 border border-orange-400' };
+        return { key:'mistakes', label:`❌ 錯題本 (${p.consecutiveCorrect}/2)`, cls:'bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300' };
+      }
+      if (p.consecutiveCorrect >= 2) return { key:'mastered', label:'🏆 已熟悉', cls:'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' };
+      return { key:'almost', label:'⚡ 差 1 次 (1/2)', cls:'bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300' };
+    }
+    function zoneBadge(z) {
+      if (z === 'neck') return '<span class="px-2 py-0.5 rounded-md text-[11px] font-black bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">🥇 頸部 36%</span>';
+      if (z === 'cn') return '<span class="px-2 py-0.5 rounded-md text-[11px] font-black bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300">🥈 腦神經 12%</span>';
+      return '<span class="px-2 py-0.5 rounded-md text-[11px] font-black bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">🥉 頭部 52%</span>';
+    }
+
+    window.hasLocalData = function() {
+      return Object.keys(window.appState.progressMap).length > 0 || Object.keys(window.appState.guideChecks).length > 0;
+    };
+
+    window.smartMergeState = function(remote, notify = true) {
+      if (!remote || typeof remote !== 'object') return;
+      const rMap = remote.progressMap || {};
+      let cnt = 0;
+      Object.keys(rMap).forEach(id => {
+        const inc = rMap[id], cur = window.appState.progressMap[id];
+        if (!cur) { window.appState.progressMap[id] = { ...inc }; cnt++; }
+        else {
+          const take = (inc.consecutiveCorrect||0) > (cur.consecutiveCorrect||0) || (inc.attempts||0) > (cur.attempts||0) || ((inc.attempts||0)===(cur.attempts||0) && (inc.lastSeen||0)>(cur.lastSeen||0));
+          const m = take ? { ...inc } : { ...cur };
+          m.bookmarked = !!(cur.bookmarked || inc.bookmarked);
+          window.appState.progressMap[id] = m;
+          if (take) cnt++;
+        }
+      });
+      if (remote.guideChecks) {
+        Object.keys(remote.guideChecks).forEach(k => { if (remote.guideChecks[k]) window.appState.guideChecks[k] = true; });
+      }
+      if (remote.matchingMap) {
+        Object.keys(remote.matchingMap).forEach(k => {
+          const inc = remote.matchingMap[k], cur = window.appState.matchingMap[k];
+          if (!cur || (inc.allCorrect && !cur.allCorrect)) window.appState.matchingMap[k] = { ...inc };
+        });
+      }
+      if (Array.isArray(remote.history) && remote.history.length > window.appState.history.length) {
+        window.appState.history = remote.history.slice(0, 10);
+      }
+      saveLocal();
+      // 嚴格防跳題：刷題中絕不重繪刷題畫面
+      if (view === 'dashboard') renderDashboard();
+      if (view === 'guides') renderGuides();
+      if (view === 'bank') renderBank();
+      if (view === 'matching') renderMatching();
+      if (notify) showToast(`🔀 智慧合併完成！更新了 ${cnt} 題進度`);
+    };
+
+    function saveLocal() { try { localStorage.setItem(LS_KEY, JSON.stringify(window.appState)); } catch (e) {} }
+    function persistAll() { saveLocal(); if (window.syncToCloud) window.syncToCloud(false); }
+    function loadLocal() {
+      try {
+        const raw = localStorage.getItem(LS_KEY);
+        if (raw) {
+          const o = JSON.parse(raw);
+          if (o && typeof o === 'object') {
+            window.appState.progressMap = o.progressMap || {};
+            window.appState.matchingMap = o.matchingMap || {};
+            window.appState.guideChecks = o.guideChecks || {};
+            window.appState.history = Array.isArray(o.history) ? o.history : [];
+            if (o.settings) window.appState.settings = { ...window.appState.settings, ...o.settings };
+          }
+        }
+      } catch (e) {}
+    }
+
+    // ==================== 共用 UI ====================
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0', 'pointer-events-none');
+      t.classList.add('opacity-100');
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => { t.classList.add('opacity-0', 'pointer-events-none'); t.classList.remove('opacity-100'); }, 2400);
+    }
+    function applyTheme(th, save = true) {
+      window.appState.settings.theme = th;
+      document.documentElement.classList.toggle('dark', th === 'dark');
+      const b = document.getElementById('theme-btn');
+      if (b) b.textContent = th === 'dark' ? '☀️' : '🌙';
+      if (save) persistAll();
+    }
+    function toggleTheme() { applyTheme(window.appState.settings.theme === 'dark' ? 'light' : 'dark', true); }
+    function saveSettings() {
+      window.appState.settings.shuffleOpts = document.getElementById('opt-shuffle').checked;
+      window.appState.settings.stayOnCorrect = document.getElementById('opt-stay').checked;
+      persistAll();
+    }
+
+    function switchView(v) {
+      view = v;
+      document.querySelectorAll('.view-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('view-' + v).classList.remove('hidden');
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.className = b.dataset.nav === v
+          ? 'nav-btn px-3 py-1.5 rounded-lg text-xs font-black bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-sm transition'
+          : 'nav-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition';
+      });
+      document.querySelectorAll('.mob-nav').forEach(b => {
+        b.className = b.dataset.nav === v
+          ? 'mob-nav flex flex-col items-center py-1 rounded-xl text-[10px] font-black text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60'
+          : 'mob-nav flex flex-col items-center py-1 rounded-xl text-[10px] font-bold text-slate-500 dark:text-slate-400';
+      });
+      if (v === 'dashboard') renderDashboard();
+      if (v === 'guides') renderGuides();
+      if (v === 'bank') renderBank();
+      if (v === 'mnemonics') renderMnemonics();
+      if (v === 'matching') renderMatching();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== VIEW 1: 總控台 ====================
+    function renderDashboard() {
+      let unseen=0, almost=0, mastered=0, mistakes=0, stubborn=0, att=0, cor=0;
+      const zTot = { neck:0, cn:0, head:0 }, zMast = { neck:0, cn:0, head:0 };
+      BANK.forEach(q => {
+        const p = getProg(q.id);
+        att += p.attempts; cor += p.correct;
+        zTot[q.zone]++;
+        if (p.attempts === 0) unseen++;
+        else if (p.inMistakes) { mistakes++; if (p.wrongCount >= 2) stubborn++; }
+        else if (p.consecutiveCorrect >= 2) { mastered++; zMast[q.zone]++; }
+        else almost++;
+      });
+
+      const neckChk = NECK_GUIDES.filter(g => window.appState.guideChecks['neck-' + g.n]).length;
+      const cnChk = CN_GUIDES.filter(g => window.appState.guideChecks['cn-' + g.n]).length;
+
+      document.getElementById('z-neck-guide').textContent = `${neckChk} / 18`;
+      document.getElementById('z-neck-guide-bar').style.width = `${(neckChk/18)*100}%`;
+      const np = Math.round((zMast.neck/zTot.neck)*100);
+      document.getElementById('z-neck-mast').textContent = `${np}% (${zMast.neck}/${zTot.neck})`;
+      document.getElementById('z-neck-mast-bar').style.width = `${np}%`;
+
+      document.getElementById('z-cn-guide').textContent = `${cnChk} / 6`;
+      document.getElementById('z-cn-guide-bar').style.width = `${(cnChk/6)*100}%`;
+      const cp = Math.round((zMast.cn/zTot.cn)*100);
+      document.getElementById('z-cn-mast').textContent = `${cp}% (${zMast.cn}/${zTot.cn})`;
+      document.getElementById('z-cn-mast-bar').style.width = `${cp}%`;
+
+      const hp = Math.round((zMast.head/zTot.head)*100);
+      document.getElementById('z-head-mast').textContent = `${hp}% (${zMast.head}/${zTot.head})`;
+      document.getElementById('z-head-mast-bar').style.width = `${hp}%`;
+
+      document.getElementById('dash-acc').textContent = att ? `${Math.round((cor/att)*100)}%` : '0%';
+      document.getElementById('dash-rounds').textContent = window.appState.history.length;
+      document.getElementById('stat-unseen').textContent = unseen;
+      document.getElementById('stat-almost').textContent = almost;
+      document.getElementById('stat-mastered').textContent = mastered;
+      document.getElementById('stat-mistakes').textContent = mistakes;
+      document.getElementById('stat-stubborn').textContent = stubborn;
+
+      document.getElementById('b-unseen').textContent = unseen;
+      document.getElementById('b-almost').textContent = almost;
+      document.getElementById('b-stubborn').textContent = stubborn;
+      document.getElementById('opt-shuffle').checked = !!window.appState.settings.shuffleOpts;
+      document.getElementById('opt-stay').checked = !!window.appState.settings.stayOnCorrect;
+
+      const hBox = document.getElementById('dash-history');
+      if (!window.appState.history.length) {
+        hBox.innerHTML = '<div class="text-slate-400">尚無測驗紀錄，先從「🥇 頸部 36%」開始第一輪特訓吧！</div>';
+      } else {
+        hBox.innerHTML = window.appState.history.slice(0, 8).map(h => `
+          <div class="flex flex-wrap justify-between items-center gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+            <div><b>${h.mode}</b> <span class="text-slate-400 ml-1">${h.date}</span></div>
+            <div class="font-black ${h.score>=70?'text-emerald-500':'text-rose-500'}">${h.score} 分 (${h.correct}/${h.total})</div>
+          </div>`).join('');
+      }
+    }
+
+    // ==================== VIEW 2: 考訊攻略本 ====================
+    function openGuideSub(sub) {
+      guideSub = sub;
+      switchView('guides');
+    }
+    function setGuideSub(sub) {
+      guideSub = sub;
+      renderGuides();
+    }
+    function toggleGuideCloak() {
+      guideCloak = !guideCloak;
+      document.getElementById('guide-cloak-btn').textContent = guideCloak ? '👁️ 關閉全頁背誦遮罩' : '👁️ 開啟全頁背誦遮罩';
+      renderGuides();
+    }
+    function toggleGuideCheck(key) {
+      window.appState.guideChecks[key] = !window.appState.guideChecks[key];
+      persistAll();
+      renderGuides();
+    }
+
+    function renderGuides() {
+      document.querySelectorAll('.gsub-btn').forEach(b => {
+        b.className = b.dataset.gsub === guideSub
+          ? 'gsub-btn px-3.5 py-2 rounded-xl text-xs font-black bg-emerald-600 text-white shadow-sm transition'
+          : 'gsub-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition';
+      });
+      const box = document.getElementById('guide-content');
+      box.className = 'space-y-4 ' + (guideCloak ? 'cloak-on' : '');
+
+      if (guideSub === 'neck') {
+        const done = NECK_GUIDES.filter(g => window.appState.guideChecks['neck-' + g.n]).length;
+        box.innerHTML = `
+          <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="font-black text-sm sm:text-base text-emerald-900 dark:text-emerald-200">🥇 林含貞老師・頸部 18 題公開考訊全攻略（已搞懂 ${done}/18）</div>
+              <p class="text-xs text-emerald-800/80 dark:text-emerald-300/80">每搞懂一題就打勾，並直接點右側「🎯 刷本考點」馬上把考古題刷到連對 2 次！</p>
+            </div>
+            <button type="button" onclick="startZone('neck')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black shrink-0">✍️ 一次刷完頸部 38 題</button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            ${NECK_GUIDES.map(g => {
+              const chk = !!window.appState.guideChecks['neck-' + g.n];
+              const qCnt = BANK.filter(q => q.zone === 'neck' && q.examNum === g.n).length;
+              return `
+                <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border ${chk ? 'border-emerald-400 dark:border-emerald-700' : 'border-slate-200 dark:border-slate-800'} shadow-sm space-y-2.5 flex flex-col justify-between">
+                  <div class="space-y-2">
+                    <div class="flex items-start justify-between gap-2">
+                      <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" ${chk ? 'checked' : ''} onchange="toggleGuideCheck('neck-${g.n}')" class="w-4 h-4 rounded accent-emerald-500 shrink-0" />
+                        <span class="font-black text-sm text-slate-900 dark:text-white">#${g.n} ${g.title}</span>
+                      </label>
+                      ${chk ? '<span class="text-[11px] font-black text-emerald-600 shrink-0">✅ 已搞懂</span>' : ''}
+                    </div>
+                    <div class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${g.body}</div>
+                  </div>
+                  <div class="flex justify-end pt-1">
+                    <button type="button" onclick="startExamPoint('neck', ${g.n}, '#${g.n} ${g.title}')" class="px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-xs font-bold hover:brightness-95 transition">🎯 立刻刷本考點 (${qCnt}題)</button>
+                  </div>
+                </div>`;
+            }).join('')}
+          </div>`;
+      } else if (guideSub === 'cn') {
+        const cur = DEDUCER_CASES[deducerIdx];
+        box.innerHTML = `
+          <!-- 互動式 G vs. S 3 秒推導器 -->
+          <div class="bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl border-2 border-sky-300 dark:border-sky-800 shadow-sm space-y-4">
+            <div>
+              <span class="px-2 py-0.5 rounded-md bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300 text-[11px] font-black">告別硬背神器</span>
+              <h3 class="font-black text-base sm:text-lg mt-1">⚡ 互動式「G vs. S」3 秒推導器</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">點選任一個臨床症狀，看系統如何用「手腳軀幹有沒有？」3 步驟秒推 3 字母代碼！</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${DEDUCER_CASES.map((c, i) => `<button type="button" onclick="deducerIdx=${i};renderGuides()" class="px-2.5 py-1.5 rounded-xl text-xs font-bold transition ${i===deducerIdx?'bg-sky-600 text-white shadow-sm':'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'}">${c.label}</button>`).join('')}
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 step-pop">
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs">
+                <div class="font-black text-sky-600 dark:text-sky-400 mb-1">步驟 ① 進出？(A/E)</div>
+                <div>${cur.s1}</div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs">
+                <div class="font-black text-amber-600 dark:text-amber-400 mb-1">步驟 ② 手腳軀幹也有嗎？(G/S)</div>
+                <div>${cur.s2}</div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs">
+                <div class="font-black text-purple-600 dark:text-purple-400 mb-1">步驟 ③ 軀殼(S) 還是 自動/咽弓(V)？</div>
+                <div>${cur.s3}</div>
+              </div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-gradient-to-r from-sky-50 to-indigo-50 dark:from-sky-950/60 dark:to-indigo-950/60 border border-sky-200 dark:border-sky-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="px-3 py-1 rounded-xl bg-sky-600 text-white font-black text-base">${cur.code}</span>
+                <span class="font-black text-sm sm:text-base">${cur.cn}</span>
+              </div>
+              <div class="text-xs font-bold text-slate-700 dark:text-slate-200">${cur.note}</div>
+            </div>
+            <div class="p-3 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 text-xs leading-relaxed">
+              <b>📌 表情肌 vs. 咀嚼肌＆咽弓肌速辨：</b>拉皮膚＝<b>表情肌 (VII)</b>（眼輪匝肌閉眼、口輪匝肌、<b>頰肌 Buccinator</b>、頸闊肌、枕額肌）；拉下巴骨頭＝<b>咀嚼肌 (V3)</b>（顳肌、咬肌、內外翼肌）。頭頸部只有<b>動眼球 (III/IV/VI)</b> 與<b>動舌頭 (XII)</b> 是 GSE，其餘咬/表情/吞嚥/講話全屬咽弓 SVE！
+            </div>
+          </div>
+
+          <!-- 張鴻議 6 考訊卡片 -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            ${CN_GUIDES.map(g => {
+              const chk = !!window.appState.guideChecks['cn-' + g.n];
+              const qCnt = BANK.filter(q => q.zone === 'cn' && q.examNum === g.n).length;
+              return `
+                <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border ${chk ? 'border-sky-400 dark:border-sky-700' : 'border-slate-200 dark:border-slate-800'} shadow-sm space-y-2.5 flex flex-col justify-between">
+                  <div class="space-y-2">
+                    <div class="flex items-start justify-between gap-2">
+                      <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" ${chk ? 'checked' : ''} onchange="toggleGuideCheck('cn-${g.n}')" class="w-4 h-4 rounded accent-sky-500 shrink-0" />
+                        <span class="font-black text-sm">#${g.n} ${g.title}</span>
+                      </label>
+                      ${chk ? '<span class="text-[11px] font-black text-sky-600 shrink-0">✅ 已搞懂</span>' : ''}
+                    </div>
+                    <div class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${g.body}</div>
+                  </div>
+                  <div class="flex justify-end pt-1">
+                    <button type="button" onclick="startExamPoint('cn', ${g.n}, '張考訊 #${g.n}')" class="px-3 py-1.5 rounded-xl bg-sky-50 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800 text-xs font-bold">🎯 刷本考點 (${qCnt}題)</button>
+                  </div>
+                </div>`;
+            }).join('')}
+          </div>`;
+      } else {
+        box.innerHTML = `
+          <div class="p-4 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="font-black text-sm sm:text-base text-indigo-900 dark:text-indigo-200">🥉 謝侑霖老師・頭部 52% 高頻速查寶典</div>
+              <p class="text-xs text-indigo-800/80 dark:text-indigo-300/80">點上方「👁️ 開啟全頁背誦遮罩」，點擊灰色區塊即可盲測！</p>
+            </div>
+            <button type="button" onclick="startZone('head')" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-black shrink-0">✍️ 開刷頭部 58 題</button>
+          </div>
+          ${HEAD_SHEETS.map(s => `
+            <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-2.5">
+              <h3 class="font-black text-sm sm:text-base">${s.title}</h3>
+              ${s.html}
+            </div>`).join('')}`;
+      }
+    }
+
+    // ==================== VIEW 3: 嚴格防跳題刷題引擎 ====================
+    function launchQueue(ids, title, mock = false, startAt = 0) {
+      if (!ids.length) { showToast('🎉 目前沒有符合條件的題目！'); return; }
+      if (mockTimer) clearInterval(mockTimer);
+      isMock = mock;
+      sessionTitle = title;
+      sessionDone = false;
+      hintOpen = false;
+      currentIdx = Math.max(0, Math.min(startAt, ids.length - 1));
+      const doShuf = !!window.appState.settings.shuffleOpts;
+      sessionQueue = ids.map(id => {
+        const ord = [0,1,2,3];
+        if (doShuf) ord.sort(() => Math.random() - 0.5);
+        return { qId:id, optOrder:ord, answered:false, chosen:-1, isRight:false, promoted:false };
+      });
+
+      document.getElementById('quiz-title').textContent = sessionTitle;
+      const clk = document.getElementById('quiz-clock');
+      if (mock) {
+        mockSec = 0; clk.classList.remove('hidden'); clk.textContent = '00:00';
+        mockTimer = setInterval(() => {
+          mockSec++;
+          clk.textContent = `${String(Math.floor(mockSec/60)).padStart(2,'0')}:${String(mockSec%60).padStart(2,'0')}`;
+        }, 1000);
+      } else clk.classList.add('hidden');
+
+      switchView('quiz');
+      renderJumpGrid();
+      renderQuizStage();
+    }
+
+    function startZone(z) {
+      const names = { neck:'🥇 頸部 36%（林含貞 18 考訊特訓）', cn:'🥈 腦神經 12%（張鴻議 6 考訊特訓）', head:'🥉 頭部 52%（謝侑霖區域題庫）' };
+      launchQueue(BANK.filter(q => q.zone === z).map(q => q.id), names[z]);
+    }
+    function startExamPoint(z, num, lbl) {
+      launchQueue(BANK.filter(q => q.zone === z && q.examNum === num).map(q => q.id), `🎯 考點專攻：${lbl}`);
+    }
+    function startRatioMock(total) {
+      const nCnt = total === 50 ? 18 : 9;
+      const cCnt = total === 50 ? 6 : 3;
+      const hCnt = total === 50 ? 26 : 13;
+      const pick = (z, k) => [...BANK.filter(q => q.zone === z)].sort(() => Math.random()-0.5).slice(0, k).map(q => q.id);
+      const ids = [...pick('neck', nCnt), ...pick('cn', cCnt), ...pick('head', hCnt)].sort(() => Math.random()-0.5);
+      launchQueue(ids, `🏆 ${total} 題實戰配比模擬考 (${nCnt}+${cCnt}+${hCnt})`, true);
+    }
+    function startSmartMode(m) {
+      let ids = [], title = '';
+      if (m === 'unseen') { ids = BANK.filter(q => getProg(q.id).attempts === 0).map(q => q.id); title = `🆕 只刷未做過 (${ids.length}題)`; }
+      else if (m === 'almost') { ids = BANK.filter(q => { const p=getProg(q.id); return !p.inMistakes && p.consecutiveCorrect===1; }).map(q => q.id); title = `⚡ 專攻差 1 次變熟悉 (${ids.length}題)`; }
+      else if (m === 'stubborn') { ids = BANK.filter(q => { const p=getProg(q.id); return p.inMistakes && p.wrongCount>=2; }).map(q => q.id); title = `🚨 頑固錯題急救 (${ids.length}題)`; }
+      else {
+        const pool = [...BANK].sort((a,b) => {
+          const pa=getProg(a.id), pb=getProg(b.id);
+          const wa = pa.inMistakes?0:(pa.attempts===0?1:(pa.consecutiveCorrect===1?2:3));
+          const wb = pb.inMistakes?0:(pb.attempts===0?1:(pb.consecutiveCorrect===1?2:3));
+          return wa !== wb ? wa - wb : (pa.lastSeen - pb.lastSeen);
+        });
+        ids = pool.slice(0, 10).map(q => q.id);
+        title = '🚀 智慧衝刺 10 題';
+      }
+      launchQueue(ids, title);
+    }
+    function exitQuiz() { if (mockTimer) clearInterval(mockTimer); switchView('dashboard'); }
+    function toggleJumpGrid() { document.getElementById('jump-box').classList.toggle('hidden'); }
+
+    function renderJumpGrid() {
+      const g = document.getElementById('jump-grid');
+      document.getElementById('quiz-pos').textContent = `${currentIdx+1}/${sessionQueue.length}`;
+      g.innerHTML = sessionQueue.map((it, i) => {
+        const p = getProg(it.qId);
+        let cls = 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+        if (it.answered) cls = it.isRight ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white';
+        if (p.inMistakes && p.wrongCount >= 2) cls += ' border-2 border-orange-400';
+        if (i === currentIdx && !sessionDone) cls += ' ring-2 ring-sky-400 font-black scale-105';
+        return `<button type="button" onclick="jumpTo(${i})" class="py-1.5 rounded-lg text-xs font-bold transition ${cls}">${i+1}</button>`;
+      }).join('');
+    }
+    function jumpTo(i) {
+      if (i < 0 || i >= sessionQueue.length) return;
+      sessionDone = false; currentIdx = i; hintOpen = false;
+      renderJumpGrid(); renderQuizStage();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderQuizStage() {
+      const st = document.getElementById('quiz-stage');
+      if (sessionDone) { renderSummary(st); return; }
+      const it = sessionQueue[currentIdx];
+      const q = BANK_MAP[it.qId];
+      const p = getProg(q.id);
+      const tag = getStatusTag(p);
+      const lets = ['A','B','C','D'];
+
+      st.innerHTML = `
+        <div class="bg-white dark:bg-slate-900 p-4 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${zoneBadge(q.zone)}
+              ${q.examTag ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-black bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300">${q.examTag}</span>` : ''}
+              <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-500">${q.code}</span>
+              <span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold ${tag.cls}">${tag.label}</span>
+            </div>
+            <button type="button" onclick="toggleBookmark('${q.id}')" class="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-xl leading-none">${p.bookmarked?'⭐':'☆'}</button>
+          </div>
+
+          <h3 class="text-base sm:text-lg font-bold leading-relaxed">${currentIdx+1}. ${q.q}</h3>
+
+          ${!it.answered ? `
+            <div>
+              <button type="button" onclick="hintOpen=!hintOpen;renderQuizStage()" class="px-3.5 py-2 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-bold">
+                ${hintOpen ? '🙈 收起口訣提示' : '🧠 卡關？先看秒殺口訣（不破題）'}
+              </button>
+              ${hintOpen ? `<div class="mt-2 p-3 rounded-xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 text-xs sm:text-sm text-amber-900 dark:text-amber-200 font-medium">💡 ${q.hint}</div>` : ''}
+            </div>` : ''}
+
+          <div class="space-y-2.5">
+            ${it.optOrder.map((orig, di) => {
+              let cls = 'border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/50 hover:border-sky-400';
+              let bdg = '';
+              if (it.answered) {
+                if (orig === q.ans) { cls = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-100 ring-1 ring-emerald-500'; bdg = '<span class="ml-auto font-black text-xs text-emerald-600 shrink-0">✓ 正解</span>'; }
+                else if (orig === it.chosen) { cls = 'border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-900 dark:text-rose-100 ring-1 ring-rose-500'; bdg = '<span class="ml-auto font-black text-xs text-rose-600 shrink-0">✗ 你的選擇</span>'; }
+              }
+              return `<button type="button" onclick="answerQ(${orig})" class="w-full text-left p-3.5 rounded-xl border-2 transition flex items-center gap-3 ${cls}">
+                <span class="w-7 h-7 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex items-center justify-center font-black text-sm shrink-0">${lets[di]}</span>
+                <span class="text-sm sm:text-base font-medium leading-snug">${q.opts[orig]}</span>
+                ${bdg}
+              </button>`;
+            }).join('')}
+          </div>
+
+          <div class="flex justify-between gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+            <button type="button" onclick="jumpTo(${currentIdx-1})" ${currentIdx===0?'disabled':''} class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 disabled:opacity-40 font-bold text-sm">← 上一題</button>
+            ${currentIdx < sessionQueue.length - 1
+              ? `<button type="button" onclick="jumpTo(${currentIdx+1})" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm">下一題 →</button>`
+              : `<button type="button" onclick="finishQuiz()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm">📊 查看結算</button>`}
+          </div>
+
+          ${it.answered ? `
+            <div class="space-y-2.5 pt-2">
+              <div class="p-3.5 rounded-xl bg-gradient-to-r from-emerald-50 to-sky-50 dark:from-emerald-950/50 dark:to-sky-950/50 border border-emerald-200 dark:border-emerald-800">
+                <div class="text-xs font-black text-emerald-700 dark:text-emerald-300 mb-1">🧠 秒殺口訣卡</div>
+                <p class="text-sm font-extrabold">${q.mnemonic}</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-blue-50/80 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900">
+                <div class="text-xs font-extrabold text-blue-700 dark:text-blue-300 mb-1">💡 白話直覺</div>
+                <p class="text-sm leading-relaxed">${q.exp.intuition}</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900">
+                <div class="text-xs font-extrabold text-emerald-700 dark:text-emerald-300 mb-1">✅ 正解剖析</div>
+                <p class="text-sm leading-relaxed">${q.exp.correctReason}</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-rose-50/80 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900">
+                <div class="text-xs font-extrabold text-rose-700 dark:text-rose-300 mb-1">❌ 逐項排雷</div>
+                <p class="text-sm leading-relaxed">${q.exp.wrongReasons}</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-amber-50/80 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900">
+                <div class="text-xs font-extrabold text-amber-700 dark:text-amber-300 mb-1">⚠️ 考官陷阱提醒</div>
+                <p class="text-sm leading-relaxed">${q.exp.trap}</p>
+              </div>
+            </div>` : ''}
+        </div>`;
+    }
+
+    function answerQ(orig) {
+      const it = sessionQueue[currentIdx];
+      if (!it || it.answered) return;
+      const q = BANK_MAP[it.qId];
+      const p = { ...getProg(q.id) };
+      const wasM = !p.inMistakes && p.consecutiveCorrect >= 2;
+      const ok = orig === q.ans;
+      p.attempts++; p.lastSeen = Date.now();
+      if (ok) {
+        p.correct++; p.consecutiveCorrect++;
+        if (p.inMistakes) {
+          if (p.consecutiveCorrect >= 2) { p.inMistakes = false; showToast('🎉 連對 2 次！移出錯題本並晉升 🏆 已熟悉！'); }
+          else showToast('💪 錯題本移出進度 1/2！');
+        } else if (p.consecutiveCorrect >= 2 && !wasM) {
+          it.promoted = true; showToast('🏆 晉升「已熟悉」！');
+        }
+      } else {
+        p.wrongCount++; p.consecutiveCorrect = 0; p.inMistakes = true;
+      }
+      window.appState.progressMap[q.id] = p;
+      it.answered = true; it.chosen = orig; it.isRight = ok; hintOpen = false;
+      renderJumpGrid(); renderQuizStage(); persistAll();
+      if (ok && !window.appState.settings.stayOnCorrect && currentIdx < sessionQueue.length - 1) {
+        setTimeout(() => { if (view === 'quiz' && !sessionDone) jumpTo(currentIdx + 1); }, 650);
+      }
+    }
+
+    function finishQuiz() {
+      if (mockTimer) clearInterval(mockTimer);
+      sessionDone = true;
+      const ok = sessionQueue.filter(x => x.isRight).length;
+      const sc = Math.round((ok / sessionQueue.length) * 100);
+      const d = new Date();
+      window.appState.history.unshift({ date:`${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`, mode:sessionTitle, score:sc, correct:ok, total:sessionQueue.length });
+      window.appState.history = window.appState.history.slice(0, 10);
+      persistAll(); renderJumpGrid(); renderQuizStage();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderSummary(st) {
+      const ok = sessionQueue.filter(x => x.isRight).length;
+      const sc = Math.round((ok / sessionQueue.length) * 100);
+      const wrongs = sessionQueue.filter(x => !x.isRight).map(x => BANK_MAP[x.qId]);
+      const zStat = { neck:{ok:0,t:0,n:'🥇 頸部 36%'}, cn:{ok:0,t:0,n:'🥈 腦神經 12%'}, head:{ok:0,t:0,n:'🥉 頭部 52%'} };
+      sessionQueue.forEach(it => { const z = BANK_MAP[it.qId].zone; zStat[z].t++; if (it.isRight) zStat[z].ok++; });
+
+      st.innerHTML = `
+        <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
+          <div class="text-center space-y-2">
+            <div class="text-xs font-bold text-slate-500">${sessionTitle}・結算報告</div>
+            <div class="text-5xl font-black ${sc>=70?'text-emerald-500':'text-rose-500'}">${sc} 分</div>
+            <div class="text-sm text-slate-500">答對 ${ok}/${sessionQueue.length} 題 ${isMock?`・耗時 ${Math.floor(mockSec/60)}分${mockSec%60}秒`:''}</div>
+            <div class="flex flex-wrap justify-center gap-2 pt-2">
+              ${wrongs.length ? `<button type="button" onclick="launchQueue(${JSON.stringify(wrongs.map(w=>w.id))}, '🔄 重刷本回錯題')" class="px-4 py-2.5 rounded-xl bg-rose-600 text-white text-xs font-bold">🔄 重刷本回錯題 (${wrongs.length})</button>` : ''}
+              <button type="button" onclick="switchView('dashboard')" class="px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">🏠 回 36-12-52 總控台</button>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="font-black text-xs sm:text-sm">📊 三大戰區得分率診斷</div>
+            ${Object.values(zStat).filter(z=>z.t>0).map(z => {
+              const p = Math.round((z.ok/z.t)*100);
+              return `<div class="space-y-1">
+                <div class="flex justify-between text-xs font-bold"><span>${z.n}</span><span>${z.ok}/${z.t} (${p}%)</span></div>
+                <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden"><div class="h-full ${p>=80?'bg-emerald-500':p>=50?'bg-amber-500':'bg-rose-500'}" style="width:${p}%"></div></div>
+              </div>`;
+            }).join('')}
+          </div>
+
+          ${wrongs.length ? `<div class="space-y-2">
+            <div class="font-black text-xs sm:text-sm text-rose-500">❌ 本回錯題速覽（已加入錯題本）</div>
+            ${wrongs.map(q => `<div class="p-3 rounded-xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900 text-xs space-y-1">
+              <div class="font-bold">[${q.code}] ${q.q}</div>
+              <div class="text-emerald-600 dark:text-emerald-400 font-bold">✅ 正解：${q.opts[q.ans]}</div>
+              <div class="text-sky-600 dark:text-sky-400 font-bold">🧠 口訣：${q.mnemonic}</div>
+            </div>`).join('')}
+          </div>` : ''}
+        </div>`;
+    }
+
+    function toggleBookmark(id, fromBank = false) {
+      const p = { ...getProg(id) }; p.bookmarked = !p.bookmarked;
+      window.appState.progressMap[id] = p;
+      showToast(p.bookmarked ? '⭐ 已收藏' : '已取消收藏');
+      if (fromBank) renderBank(); else renderQuizStage();
+      persistAll();
+    }
+
+    // ==================== VIEW 4: 題庫總覽 ====================
+    function getBankFiltered() {
+      const kw = (document.getElementById('bank-kw')?.value || '').trim().toLowerCase();
+      const exOnly = !!document.getElementById('bank-exam-only')?.checked;
+      return BANK.filter(q => {
+        if (bankZone !== 'all' && q.zone !== bankZone) return false;
+        if (exOnly && !q.examTag) return false;
+        const p = getProg(q.id);
+        if (bankStatus === 'unseen' && p.attempts !== 0) return false;
+        if (bankStatus === 'almost' && !(!p.inMistakes && p.consecutiveCorrect === 1)) return false;
+        if (bankStatus === 'mastered' && !(!p.inMistakes && p.consecutiveCorrect >= 2)) return false;
+        if (bankStatus === 'mistakes' && !p.inMistakes) return false;
+        if (bankStatus === 'stubborn' && !(p.inMistakes && p.wrongCount >= 2)) return false;
+        if (kw) {
+          const hay = `${q.code} ${q.examTag||''} ${q.q} ${q.opts.join(' ')} ${q.mnemonic}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderBank() {
+      const zPills = [['all','全部 (112)'],['neck','🥇 頸部 36% (38)'],['cn','🥈 腦神經 12% (16)'],['head','🥉 頭部 52% (58)']];
+      document.getElementById('bank-zone-pills').innerHTML = zPills.map(([k,l]) =>
+        `<button type="button" onclick="bankZone='${k}';renderBank()" class="px-3 py-1.5 rounded-xl text-xs font-black transition ${bankZone===k?'bg-emerald-600 text-white':'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">${l}</button>`
+      ).join('');
+
+      const sPills = [['all','全部狀態'],['unseen','🆕 未做過'],['almost','⚡ 差1次變熟悉'],['mastered','🏆 已熟悉'],['mistakes','❌ 錯題本'],['stubborn','🚨 頑固錯題']];
+      document.getElementById('bank-status-pills').innerHTML = sPills.map(([k,l]) =>
+        `<button type="button" onclick="bankStatus='${k}';renderBank()" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${bankStatus===k?'bg-sky-600 text-white':'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">${l}</button>`
+      ).join('');
+
+      const list = getBankFiltered();
+      const btnL = document.getElementById('btn-bank-launch');
+      btnL.textContent = `🎯 開刷目前篩選 (${list.length})`;
+      btnL.disabled = !list.length;
+
+      const box = document.getElementById('bank-list');
+      if (!list.length) { box.innerHTML = '<div class="bg-white dark:bg-slate-900 p-8 rounded-2xl text-center text-sm text-slate-400">沒有符合條件的題目。</div>'; return; }
+
+      box.innerHTML = list.map((q, idx) => {
+        const p = getProg(q.id), tag = getStatusTag(p), open = bankExpanded.has(q.id);
+        return `
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${zoneBadge(q.zone)}
+                ${q.examTag ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-black bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300">${q.examTag}</span>` : ''}
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-500">${q.code}</span>
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold ${tag.cls}">${tag.label}</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="toggleBookmark('${q.id}', true)" class="p-1 text-base">${p.bookmarked?'⭐':'☆'}</button>
+                <button type="button" onclick="bankExpanded.has('${q.id}')?bankExpanded.delete('${q.id}'):bankExpanded.add('${q.id}');renderBank()" class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">${open?'🙈 收起':'📖 詳解'}</button>
+                <button type="button" onclick="launchQueue(getBankFiltered().map(x=>x.id), '📋 總覽篩選特訓', false, ${idx})" class="px-2.5 py-1.5 rounded-xl bg-sky-600 text-white text-xs font-bold">▶️ 開刷</button>
+              </div>
+            </div>
+            <div class="font-bold text-sm sm:text-base">${q.q}</div>
+            ${open ? `<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-xs sm:text-sm space-y-1">
+              <div class="font-black text-emerald-600 dark:text-emerald-400">✅ 正解：${q.opts[q.ans]}</div>
+              <div class="font-bold text-sky-600 dark:text-sky-400">🧠 口訣：${q.mnemonic}</div>
+              <div><b>💡 直覺：</b>${q.exp.intuition}</div>
+              <div><b>❌ 排雷：</b>${q.exp.wrongReasons}</div>
+            </div>` : ''}
+          </div>`;
+      }).join('');
+    }
+    function toggleBankExpandAll() {
+      const list = getBankFiltered();
+      const allOpen = list.every(q => bankExpanded.has(q.id));
+      list.forEach(q => allOpen ? bankExpanded.delete(q.id) : bankExpanded.add(q.id));
+      document.getElementById('btn-bank-expall').textContent = allOpen ? '👁️ 全部展開詳解' : '🙈 全部收合詳解';
+      renderBank();
+    }
+    function launchBankFiltered() {
+      const ids = getBankFiltered().map(q => q.id);
+      launchQueue(ids, `📋 總覽篩選特訓 (${ids.length}題)`);
+    }
+
+    // ==================== VIEW 5: 口訣閃卡 ====================
+    function toggleMnemMode() {
+      mnemFlash = !mnemFlash; mnemIdx = 0; mnemFlip = false;
+      document.getElementById('mnem-mode-btn').textContent = mnemFlash ? '📋 切換列表模式' : '🃏 切換翻牌閃卡';
+      renderMnemonics();
+    }
+    function toggleMnemCloak() {
+      mnemCloak = !mnemCloak;
+      document.getElementById('mnem-cloak-btn').textContent = mnemCloak ? '👁️ 關鍵字遮罩：開' : '👁️ 關鍵字遮罩：關';
+      renderMnemonics();
+    }
+    function renderMnemonics() {
+      document.getElementById('mnem-cats').innerHTML = MNEM_CATS.map(c => {
+        const val = c === '全部' ? 'all' : c;
+        return `<button type="button" onclick="mnemCat='${val}';mnemIdx=0;mnemFlip=false;renderMnemonics()" class="px-3 py-1.5 rounded-xl text-xs font-bold ${mnemCat===val?'bg-emerald-600 text-white':'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">${c}</button>`;
+      }).join('');
+      const list = mnemCat === 'all' ? MNEMONICS : MNEMONICS.filter(m => m[0] === mnemCat);
+      const box = document.getElementById('mnem-stage');
+      box.className = mnemCloak ? 'cloak-on' : '';
+      if (mnemFlash) {
+        const cur = list[mnemIdx] || list[0];
+        box.innerHTML = `<div class="max-w-xl mx-auto space-y-4">
+          <div onclick="mnemFlip=!mnemFlip;renderMnemonics()" class="cursor-pointer bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-2xl border-2 border-emerald-400/70 shadow-md min-h-[200px] flex flex-col justify-between text-center space-y-4">
+            <div class="flex justify-between text-xs font-bold text-slate-400"><span class="text-emerald-500">${cur[0]}</span><span>${mnemIdx+1}/${list.length}</span></div>
+            <div class="text-xl font-black">${cur[1]}</div>
+            ${mnemFlip ? `<div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-sm sm:text-base font-bold leading-relaxed">${cur[2]}</div>` : '<div class="text-xs text-sky-500 font-bold">👆 先在腦中背誦，點擊翻牌驗證</div>'}
+          </div>
+          <div class="flex gap-2">
+            <button type="button" onclick="mnemIdx=(mnemIdx-1+${list.length})%${list.length};mnemFlip=false;renderMnemonics()" class="flex-1 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-bold text-sm">← 上一張</button>
+            <button type="button" onclick="mnemIdx=(mnemIdx+1)%${list.length};mnemFlip=false;renderMnemonics()" class="flex-1 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-sm">下一張 →</button>
+          </div>
+        </div>`;
+      } else {
+        box.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">${list.map(m => `
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-1.5">
+            <span class="text-[11px] font-black text-emerald-600 dark:text-emerald-400">${m[0]}</span>
+            <div class="font-extrabold text-sm">${m[1]}</div>
+            <div class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${m[2]}</div>
+          </div>`).join('')}</div>`;
+      }
+    }
+
+    // ==================== VIEW 6: Ch14 三合一配合題 ====================
+    function toggleTrapMode() {
+      trapMode = !trapMode;
+      document.getElementById('trap-btn').textContent = trapMode ? '😈 羅馬數字陷阱：開' : '😇 標準編號模式：開';
+      document.getElementById('trap-banner').classList.toggle('hidden', !trapMode);
+      renderMatching();
+    }
+    function renderMatching() {
+      document.getElementById('matching-list').innerHTML = MATCHING.map(m => {
+        const rec = window.appState.matchingMap[m.id] || {}, chk = !!rec.checked;
+        let tgt = { a:m.a, b:m.b, c:m.c };
+        if (chk && m.alt) { const h = m.alt.find(v => v.a===rec.a && v.b===rec.b && v.c===rec.c); if (h) tgt = h; }
+        const sCls = (ok) => !chk ? 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800'
+          : ok ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50' : 'border-rose-500 bg-rose-50 dark:bg-rose-950/50';
+        return `<div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3">
+          <div class="flex justify-between items-center"><h3 class="font-bold text-sm sm:text-base">${m.t}</h3>${chk?(rec.allCorrect?'<span class="text-xs font-black text-emerald-500">🎉 全對</span>':'<span class="text-xs font-black text-rose-500">⚠️ 有錯</span>'):''}</div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+            <select id="m-${m.id}-a" class="p-2 rounded-xl border text-xs ${sCls(rec.a===tgt.a)}"><option value="">Part A 孔洞</option>${PA.map(o=>`<option value="${o[0]}" ${rec.a===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select>
+            <select id="m-${m.id}-b" class="p-2 rounded-xl border text-xs ${sCls(rec.b===tgt.b)}"><option value="">Part B 功能成分</option>${PB.map(o=>`<option value="${o[0]}" ${rec.b===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select>
+            <select id="m-${m.id}-c" class="p-2 rounded-xl border text-xs ${sCls(rec.c===tgt.c)}"><option value="">Part C 腦神經</option>${PC.map(o=>`<option value="${o.c}" ${rec.c===o.c?'selected':''}>${trapMode?o.c+'. '+o.n:o.s+' '+o.n}</option>`).join('')}</select>
+          </div>
+          <div class="flex justify-end"><button type="button" onclick="gradeMatch(${m.id})" class="px-3.5 py-1.5 rounded-xl bg-sky-600 text-white text-xs font-bold">批改</button></div>
+          ${chk ? `<div class="p-2.5 rounded-xl bg-sky-50 dark:bg-sky-950/40 text-xs"><b>💡 解析：</b>${m.e}</div>` : ''}
+        </div>`;
+      }).join('');
+    }
+    function gradeMatch(id, silent = false) {
+      const m = MATCHING.find(x => x.id === id);
+      const a = document.getElementById(`m-${id}-a`).value, b = document.getElementById(`m-${id}-b`).value, c = document.getElementById(`m-${id}-c`).value;
+      let ok = (a===m.a && b===m.b && c===m.c);
+      if (!ok && m.alt) ok = m.alt.some(v => v.a===a && v.b===b && v.c===c);
+      window.appState.matchingMap[id] = { a, b, c, checked:true, allCorrect:ok };
+      if (!silent) { renderMatching(); persistAll(); }
+    }
+    function gradeAllMatching() {
+      MATCHING.forEach(m => gradeMatch(m.id, true));
+      renderMatching(); persistAll();
+      const ok = MATCHING.filter(m => window.appState.matchingMap[m.id]?.allCorrect).length;
+      showToast(`✅ 全部批改完成：${ok} / 15 題全對！`);
+    }
+
+    // 點擊遮罩單獨翻開
+    document.addEventListener('click', (e) => {
+      if (e.target.classList && e.target.classList.contains('cloak')) e.target.classList.toggle('revealed');
+    });
+
+    // ==================== 💾 防清空備份 Modal ====================
+    function closeModal() { document.getElementById('app-modal').classList.add('hidden'); pendingImport = null; }
+    function openBackupModal() {
+      const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(window.appState))));
+      document.getElementById('modal-body').innerHTML = `
+        <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900 text-xs flex items-center justify-between gap-2">
+          <div><div class="font-black text-emerald-700 dark:text-emerald-300">☁️ 雲端同步</div><div>最後同步：<b>${window.lastSyncTime}</b></div></div>
+          <button type="button" onclick="manualSync()" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold">立即同步</button>
+        </div>
+        <div class="space-y-2">
+          <div class="font-extrabold text-xs">1. JSON 進度檔下載／匯入（最推薦）</div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="downloadJson()" class="px-3.5 py-2 rounded-xl bg-sky-600 text-white text-xs font-bold">📥 下載 JSON 進度檔</button>
+            <label class="cursor-pointer px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold inline-flex items-center">📤 匯入 JSON 進度檔<input type="file" accept=".json" onchange="onJsonFile(event)" class="hidden" /></label>
+          </div>
+          <div id="json-prev" class="hidden p-3 rounded-xl bg-sky-50 dark:bg-sky-950/50 text-xs space-y-2"></div>
+        </div>
+        <div class="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+          <div class="font-extrabold text-xs">2. Base64 跨裝置同步碼</div>
+          <textarea id="b64-ta" rows="3" class="w-full p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-[11px] font-mono break-all">${b64}</textarea>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="copyB64()" class="px-3 py-1.5 rounded-xl bg-slate-200 dark:bg-slate-700 text-xs font-bold">📋 複製同步碼</button>
+            <button type="button" onclick="applyB64(true)" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">🔀 智慧合併</button>
+            <button type="button" onclick="applyB64(false)" class="px-3 py-1.5 rounded-xl bg-amber-600 text-white text-xs font-bold">🔄 覆蓋還原</button>
+          </div>
+        </div>
+        <div class="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+          <div class="font-extrabold text-xs text-rose-500">3. 安全重置（輸入 RESET 確認）</div>
+          <div class="flex gap-2">
+            <input id="reset-in" type="text" placeholder="輸入大寫 RESET" class="flex-1 px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-rose-300 dark:border-rose-900 text-xs" />
+            <button type="button" onclick="doReset()" class="px-3 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-bold">清空重置</button>
+          </div>
+        </div>`;
+      document.getElementById('modal-footer').innerHTML = '<button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">關閉</button>';
+      document.getElementById('app-modal').classList.remove('hidden');
+    }
+    async function manualSync() {
+      const ok = window.syncToCloud ? await window.syncToCloud(true) : false;
+      showToast(ok ? '☁️ 已同步至雲端！' : '💾 目前為本機模式，請下載 JSON 檔備份');
+    }
+    function downloadJson() {
+      const d = new Date(), pad = n => String(n).padStart(2,'0');
+      const fn = `kmu_anatomy_v4_${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}.json`;
+      const blob = new Blob([JSON.stringify({ app:'kmu_anatomy_v4', exportedAt:d.toISOString(), ...window.appState }, null, 2)], { type:'application/json' });
+      const u = URL.createObjectURL(blob), a = document.createElement('a');
+      a.href = u; a.download = fn; a.click(); URL.revokeObjectURL(u);
+      showToast(`📥 已下載 ${fn}`);
+    }
+    function onJsonFile(ev) {
+      const f = ev.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = (e) => {
+        try {
+          const o = JSON.parse(e.target.result);
+          if (!o || !o.progressMap) throw new Error('bad');
+          pendingImport = o;
+          const cnt = Object.values(o.progressMap).filter(x => x.attempts > 0).length;
+          const box = document.getElementById('json-prev');
+          box.classList.remove('hidden');
+          box.innerHTML = `<div class="font-bold">✅ 已讀取 ${f.name}（含 ${cnt} 題紀錄）</div>
+            <div class="flex gap-2"><button type="button" onclick="finishImport(true)" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold">🔀 智慧合併</button>
+            <button type="button" onclick="finishImport(false)" class="px-3 py-1.5 rounded-lg bg-amber-600 text-white font-bold">🔄 覆蓋還原</button></div>`;
+        } catch (err) { showToast('❌ JSON 格式不正確'); }
+      };
+      r.readAsText(f);
+    }
+    function finishImport(merge) {
+      if (!pendingImport) return;
+      if (merge) window.smartMergeState(pendingImport, true);
+      else {
+        window.appState.progressMap = pendingImport.progressMap || {};
+        window.appState.guideChecks = pendingImport.guideChecks || {};
+        window.appState.matchingMap = pendingImport.matchingMap || {};
+        window.appState.history = pendingImport.history || [];
+        showToast('🔄 已覆蓋還原進度！');
+      }
+      persistAll(); renderDashboard(); closeModal();
+    }
+    function copyB64() {
+      const ta = document.getElementById('b64-ta'); ta.select(); document.execCommand('copy');
+      showToast('📋 已複製同步碼！');
+    }
+    function applyB64(merge) {
+      try {
+        const o = JSON.parse(decodeURIComponent(escape(atob(document.getElementById('b64-ta').value.trim()))));
+        if (!o || !o.progressMap) throw new Error('bad');
+        pendingImport = o; finishImport(merge);
+      } catch (e) { showToast('❌ 同步碼格式不正確'); }
+    }
+    function doReset() {
+      if ((document.getElementById('reset-in')?.value||'').trim() !== 'RESET') { showToast('⚠️ 請輸入大寫 RESET'); return; }
+      window.appState.progressMap = {}; window.appState.guideChecks = {}; window.appState.matchingMap = {}; window.appState.history = [];
+      persistAll(); if (window.syncToCloud) window.syncToCloud(true);
+      closeModal(); switchView('dashboard'); showToast('🧹 已安全重置全部進度');
+    }
+
+    // ==================== 初始化 ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadLocal();
+      applyTheme(window.appState.settings.theme || 'dark', false);
+      switchView('dashboard');
+    });
+  </script>
+</body>
+</html>
