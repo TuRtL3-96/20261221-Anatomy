@@ -214,6 +214,10 @@
           <h3 class="font-black text-base text-slate-900 dark:text-white">🚀 一鍵啟動鎖定刷題（依 36 → 12 → 52 優先順序）</h3>
           <div class="flex items-center gap-3 text-xs">
             <label class="inline-flex items-center gap-1.5 cursor-pointer font-bold">
+              <input id="opt-shuffle-qs" type="checkbox" checked onchange="saveSettings()" class="w-4 h-4 rounded accent-sky-500" />
+              <span>🎲 隨機打亂題序</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer font-bold">
               <input id="opt-shuffle" type="checkbox" checked onchange="saveSettings()" class="w-4 h-4 rounded accent-emerald-500" />
               <span>🔀 隨機打亂選項</span>
             </label>
@@ -233,8 +237,9 @@
               <p class="text-xs text-emerald-50">涵蓋林老師 18 大公開考點全部 38 題高頻題，先穩穩把 36 分收進口袋！</p>
             </div>
             <div class="flex sm:flex-col gap-2 shrink-0">
-              <button type="button" onclick="startZone('neck')" class="px-4 py-2.5 rounded-xl bg-white text-emerald-700 font-black text-xs sm:text-sm shadow hover:bg-emerald-50 transition">✍️ 立刻刷頸部 38 題</button>
-              <button type="button" onclick="openGuideSub('neck')" class="px-4 py-2 rounded-xl bg-emerald-900/40 hover:bg-emerald-900/60 text-white font-bold text-xs border border-white/25 transition">🗺️ 先讀 18 考訊攻略</button>
+              <button type="button" onclick="startZone('neck', true)" class="px-4 py-2.5 rounded-xl bg-white text-emerald-700 font-black text-xs sm:text-sm shadow hover:bg-emerald-50 transition">✍️ 原題原序刷頸部 38 題</button>
+              <button type="button" onclick="startZone('neck', false)" class="px-4 py-2 rounded-xl bg-emerald-900/40 hover:bg-emerald-900/60 text-white font-bold text-xs border border-white/25 transition">🎲 打散重刷頸部 38 題</button>
+              <button type="button" onclick="openGuideSub('neck')" class="px-4 py-1.5 rounded-xl bg-emerald-950/40 hover:bg-emerald-950/60 text-emerald-50 font-bold text-[11px] border border-white/20 transition">🗺️ 先讀 18 考訊攻略</button>
             </div>
           </div>
 
@@ -326,9 +331,14 @@
             <span id="quiz-title" class="font-extrabold text-sm truncate">特訓模式</span>
             <span id="quiz-clock" class="hidden font-mono text-xs font-bold px-2 py-1 rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300">00:00</span>
           </div>
-          <button type="button" onclick="toggleJumpGrid()" class="px-3 py-1.5 rounded-xl bg-sky-50 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800 text-xs font-bold">
-            📋 題號跳轉盤 (<span id="quiz-pos">1/10</span>)
-          </button>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="shuffleCurrentSession()" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-black hover:brightness-95 transition" title="一鍵隨機打散目前回合的題目順序與選項">
+              🎲 一鍵打散
+            </button>
+            <button type="button" onclick="toggleJumpGrid()" class="px-3 py-1.5 rounded-xl bg-sky-50 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800 text-xs font-bold">
+              📋 題號跳轉盤 (<span id="quiz-pos">1/10</span>)
+            </button>
+          </div>
         </div>
         <div id="jump-box" class="hidden pt-2 border-t border-slate-100 dark:border-slate-800 space-y-2">
           <div class="flex flex-wrap justify-between text-[11px] text-slate-500">
@@ -528,7 +538,7 @@
       matchingMap: {}, // { 1..15: { a, b, c, checked, allCorrect } }
       guideChecks: {}, // { 'neck-1': true, 'cn-1': true }
       history: [],
-      settings: { theme: 'dark', shuffleOpts: true, stayOnCorrect: true }
+      settings: { theme: 'dark', shuffleOpts: true, shuffleQs: true, stayOnCorrect: true }
     };
 
     // 鎖定刷題狀態（防跳題核心）
@@ -1021,6 +1031,8 @@
     }
     function toggleTheme() { applyTheme(window.appState.settings.theme === 'dark' ? 'light' : 'dark', true); }
     function saveSettings() {
+      const sq = document.getElementById('opt-shuffle-qs');
+      if (sq) window.appState.settings.shuffleQs = sq.checked;
       window.appState.settings.shuffleOpts = document.getElementById('opt-shuffle').checked;
       window.appState.settings.stayOnCorrect = document.getElementById('opt-stay').checked;
       persistAll();
@@ -1092,6 +1104,7 @@
       document.getElementById('b-unseen').textContent = unseen;
       document.getElementById('b-almost').textContent = almost;
       document.getElementById('b-stubborn').textContent = stubborn;
+      const sqEl = document.getElementById('opt-shuffle-qs'); if (sqEl) sqEl.checked = window.appState.settings.shuffleQs !== false;
       document.getElementById('opt-shuffle').checked = !!window.appState.settings.shuffleOpts;
       document.getElementById('opt-stay').checked = !!window.appState.settings.stayOnCorrect;
 
@@ -1248,18 +1261,28 @@
     }
 
     // ==================== VIEW 3: 嚴格防跳題刷題引擎 ====================
-    function launchQueue(ids, title, mock = false, startAt = 0) {
+    function fisherYates(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function launchQueue(ids, title, mock = false, startAt = 0, forcePreserve = false) {
       if (!ids.length) { showToast('🎉 目前沒有符合條件的題目！'); return; }
       if (mockTimer) clearInterval(mockTimer);
       isMock = mock;
       sessionTitle = title;
       sessionDone = false;
       hintOpen = false;
-      currentIdx = Math.max(0, Math.min(startAt, ids.length - 1));
-      const doShuf = !!window.appState.settings.shuffleOpts;
-      sessionQueue = ids.map(id => {
-        const ord = [0,1,2,3];
-        if (doShuf) ord.sort(() => Math.random() - 0.5);
+      const doShufQs = !forcePreserve && (mock || window.appState.settings.shuffleQs !== false) && startAt === 0;
+      const doShufOpts = !forcePreserve && !!window.appState.settings.shuffleOpts;
+      const orderedIds = doShufQs ? fisherYates(ids) : [...ids];
+      currentIdx = doShufQs ? 0 : Math.max(0, Math.min(startAt, orderedIds.length - 1));
+      sessionQueue = orderedIds.map(id => {
+        const ord = doShufOpts ? fisherYates([0,1,2,3]) : [0,1,2,3];
         return { qId:id, optOrder:ord, answered:false, chosen:-1, isRight:false, promoted:false };
       });
 
@@ -1278,9 +1301,33 @@
       renderQuizStage();
     }
 
-    function startZone(z) {
-      const names = { neck:'🥇 頸部 36%（林含貞 18 考訊特訓）', cn:'🥈 腦神經 12%（張鴻議 6 考訊特訓）', head:'🥉 頭部 52%（謝侑霖區域題庫）' };
-      launchQueue(BANK.filter(q => q.zone === z).map(q => q.id), names[z]);
+    function startZone(z, preserveOrder = null) {
+      const names = { neck:'🥇 頸部 36%（林含貞 18 考訊原題）', cn:'🥈 腦神經 12%（張鴻議 6 考訊特訓）', head:'🥉 頭部 52%（謝侑霖區域題庫）' };
+      // 林老師頸部預設保留原題順序與原始選項順序；點「打散重刷」則隨機洗牌
+      const keep = (preserveOrder !== null) ? preserveOrder : (z === 'neck');
+      const title = z === 'neck'
+        ? (keep ? '🥇 頸部 36%（林含貞原題原序）' : '🎲 頸部 36%（已隨機打散）')
+        : names[z];
+      launchQueue(BANK.filter(q => q.zone === z).map(q => q.id), title, false, 0, keep);
+    }
+
+    function shuffleCurrentSession() {
+      if (!sessionQueue.length) return;
+      const ids = fisherYates(sessionQueue.map(it => it.qId));
+      sessionQueue = ids.map(id => ({
+        qId: id,
+        optOrder: fisherYates([0,1,2,3]),
+        answered: false,
+        chosen: -1,
+        isRight: false,
+        promoted: false
+      }));
+      currentIdx = 0;
+      sessionDone = false;
+      hintOpen = false;
+      renderJumpGrid();
+      renderQuizStage();
+      showToast('🎲 已一鍵打散題目順序與所有選項！');
     }
     function startExamPoint(z, num, lbl) {
       launchQueue(BANK.filter(q => q.zone === z && q.examNum === num).map(q => q.id), `🎯 考點專攻：${lbl}`);
